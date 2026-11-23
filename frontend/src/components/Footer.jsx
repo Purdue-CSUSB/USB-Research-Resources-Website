@@ -32,7 +32,7 @@ function ColumnHeading({ children }) {
 
 export default function Footer() {
     return (
-        <footer className="bg-usb-charcoal text-white px-6 sm:px-8 pt-16 pb-8">
+        <footer className="bg-usb-charcoal text-white border-t-4 border-usb-gold px-6 sm:px-8 pt-16 pb-8">
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-12">
                 <div className="md:col-span-6">
                     <a
