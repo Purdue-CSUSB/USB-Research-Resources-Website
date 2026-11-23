@@ -1,43 +1,35 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { CARD_HOVER_SHADOW, HOVER_SHADOW, HOVER_TRANSITION } from './motion.js'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
 // One button for the whole app. Renders as a <button>, a router <Link>, or an <a> depending on
 // which navigation prop it gets, so a call site never has to rebuild the styling just because
 // the destination changed shape.
-
-// Built once at module scope. Calling motion.create() during render would hand React a brand
-// new component type on every pass, which remounts the button and drops its animation state.
-const MotionButton = motion.button
-const MotionLink = motion.create(Link)
-const MotionAnchor = motion.a
+//
+// Square-cornered, heavy label, and it answers a hover with a colour swap - it never moves.
 
 const VARIANTS = {
-    // The main site's primary CTA: gold fill, black label.
-    gold: 'bg-usb-gold text-black hover:bg-[#F0B72B]',
-    // Same gold, but with no hover state of its own - the label carries it, by wrapping the
-    // text in <UnderlineSwipe> at the call site. The button itself stays put.
-    goldPlain: 'bg-usb-gold text-black',
-    dark: 'bg-usb-charcoal text-white hover:bg-black',
-    // Charcoal fill with a gold label - for a primary action that sits on the gold half of
-    // the page backdrop, where a gold button would disappear into it.
-    darkGold: 'bg-usb-charcoal text-usb-gold hover:bg-black',
+    // The primary action: gold fill, ink label. Inverts to charcoal on hover.
+    gold: 'bg-usb-gold text-usb-ink border border-usb-ink hover:bg-usb-charcoal hover:text-usb-gold hover:border-usb-charcoal',
+    // Gold with no hover state of its own.
+    goldPlain: 'bg-usb-gold text-usb-ink border border-usb-ink',
+    dark: 'bg-usb-charcoal text-white border border-usb-charcoal hover:bg-usb-ink hover:border-usb-ink',
+    // Charcoal with a gold label. Inverts to gold on hover.
+    darkGold: 'bg-usb-charcoal text-usb-gold border border-usb-charcoal hover:bg-usb-gold hover:text-usb-ink hover:border-usb-ink',
     outline: 'bg-transparent text-usb-charcoal border border-usb-charcoal hover:bg-usb-charcoal hover:text-white',
-    // Outlined in white, for the charcoal sections.
-    ghostLight: 'bg-transparent text-white border border-white/70 hover:bg-white hover:text-usb-charcoal',
-    danger: 'bg-red-600 text-white hover:bg-red-700',
-    neutral: 'bg-gray-100 text-usb-charcoal border border-usb-border hover:bg-gray-200',
-    // Outlined, inverting to charcoal on hover. The secondary action next to a gold primary -
-    // used for Edit/Delete on both the project cards and the detail dialog so the two match.
-    ghost: 'bg-white text-usb-charcoal border border-usb-border hover:bg-usb-charcoal hover:text-white'
+    // Outlined in white, for the charcoal bands.
+    ghostLight: 'bg-transparent text-white border border-white/60 hover:bg-white hover:text-usb-charcoal hover:border-white',
+    danger: 'bg-red-700 text-white border border-red-700 hover:bg-red-800 hover:border-red-800',
+    neutral: 'bg-white text-usb-charcoal border border-usb-border hover:border-usb-charcoal',
+    // The secondary action beside a gold primary: Edit / Delete on cards and in the detail dialog.
+    ghost: 'bg-white text-usb-charcoal border border-usb-border hover:bg-usb-charcoal hover:text-white hover:border-usb-charcoal'
 }
 
 const SIZES = {
-    // Square, for an icon-only control.
-    icon: 'p-2 text-sm',
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-base',
-    lg: 'px-8 py-3 text-lg'
+    // Square, for an icon-only control. 44px target on touch.
+    icon: 'h-10 w-10 sm:h-9 sm:w-9 text-sm',
+    sm: 'min-h-10 px-4 py-2 text-sm',
+    md: 'min-h-12 px-6 py-3 text-[0.9375rem]',
+    lg: 'min-h-14 px-8 py-4 text-base'
 }
 
 export default function Button({
@@ -48,55 +40,41 @@ export default function Button({
     className = '',
     disabled = false,
     fullWidth = false,
-    // true    - the full lift, for a standalone call to action.
-    // 'subtle' - a smaller scale and a softer shadow, for a primary action sitting in a row of
-    //            secondary ones: enough to read as the main button without jumping off the page.
-    // false   - no motion at all; the variant's colour change carries the hover.
-    lift = true,
+    // Adds a trailing arrow: right for in-app destinations, up-right for anything that leaves.
+    arrow = false,
+    // Kept so existing call sites don't have to change. Buttons no longer move on hover, so it
+    // has no effect.
+    // eslint-disable-next-line no-unused-vars
+    lift,
     type = 'button',
     children,
     ...rest
 }) {
-    // `group` so a label wrapped in <UnderlineSwipe> can react to hovering the whole button,
-    // the same way the navbar links do.
-    const base = `group inline-flex items-center justify-center gap-2 rounded-lg font-body font-semibold text-center outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-usb-charcoal focus-visible:ring-offset-2 ${SIZES[size]} ${fullWidth ? 'w-full' : ''}`
+    const base = `inline-flex items-center justify-center gap-2 rounded-sm font-body font-semibold tracking-tight text-center no-underline outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-usb-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-usb-surface ${SIZES[size]} ${fullWidth ? 'w-full' : ''}`
 
-    // A disabled control must not animate or look pressable, so the motion props are dropped
-    // entirely rather than merely overridden.
     const classes = disabled
-        ? `${base} bg-gray-200 text-usb-muted cursor-not-allowed ${className}`
+        ? `${base} bg-usb-zebra text-usb-muted border border-usb-rule cursor-not-allowed ${className}`
         : `${base} ${VARIANTS[variant]} cursor-pointer ${className}`
 
-    const motionProps = disabled || !lift
-        ? {}
-        : {
-            whileHover: lift === 'subtle'
-                ? { scale: 1.015, boxShadow: CARD_HOVER_SHADOW }
-                : { scale: 1.03, boxShadow: HOVER_SHADOW },
-            whileTap: { scale: 0.98 },
-            transition: HOVER_TRANSITION,
-            style: { willChange: 'transform, box-shadow' }
-        }
+    const Arrow = to ? ArrowRight : ArrowUpRight
+    const content = (
+        <>
+            {children}
+            {arrow && <Arrow className="w-4 h-4 shrink-0" aria-hidden="true" />}
+        </>
+    )
 
     if (to) {
-        return (
-            <MotionLink to={to} {...motionProps} {...rest} className={classes}>
-                {children}
-            </MotionLink>
-        )
+        return <Link to={to} {...rest} className={classes}>{content}</Link>
     }
 
     if (href) {
-        return (
-            <MotionAnchor href={href} {...motionProps} {...rest} className={classes}>
-                {children}
-            </MotionAnchor>
-        )
+        return <a href={href} {...rest} className={classes}>{content}</a>
     }
 
     return (
-        <MotionButton type={type} disabled={disabled} {...motionProps} {...rest} className={classes}>
-            {children}
-        </MotionButton>
+        <button type={type} disabled={disabled} {...rest} className={classes}>
+            {content}
+        </button>
     )
 }

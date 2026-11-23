@@ -47,7 +47,7 @@ export default function ModalShell({ open, onDismiss, className = '', children, 
         <AnimatePresence>
             {open && (
                 <motion.div
-                    className={`fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm ${className}`}
+                    className={`fixed inset-0 z-[60] flex items-center justify-center p-4 bg-usb-ink/60 ${className}`}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -67,11 +67,11 @@ export default function ModalShell({ open, onDismiss, className = '', children, 
                     <motion.div
                         role="dialog"
                         aria-modal="true"
-                        className={`bg-white rounded-2xl w-full shadow-2xl ${panelClassName}`}
-                        initial={{ opacity: 0, y: 16, scale: 0.97 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 16, scale: 0.97 }}
-                        transition={{ duration: 0.25 }}
+                        className={`bg-usb-surface rounded-sm w-full border-2 border-usb-charcoal ${panelClassName}`}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 10 }}
+                        transition={{ duration: 0.2 }}
                     >
                         {children}
                     </motion.div>

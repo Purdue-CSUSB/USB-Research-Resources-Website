@@ -21,10 +21,10 @@ export function Label({ htmlFor, children, required = false, className = '' }) {
     return (
         <label
             htmlFor={htmlFor}
-            className={`block font-body font-semibold text-sm text-usb-charcoal mb-1 ${className}`}
+            className={`block font-mono text-xs font-medium uppercase tracking-[0.12em] text-usb-charcoal mb-1.5 ${className}`}
         >
             {children}
-            {required && <span className="text-red-600"> *</span>}
+            {required && <span className="text-red-700"> *</span>}
         </label>
     )
 }
@@ -47,7 +47,7 @@ export default function Field({
             {label && (
                 <Label htmlFor={id} required={required}>
                     {label}
-                    {hint && <span className="font-normal text-usb-muted"> {hint}</span>}
+                    {hint && <span className="font-normal normal-case tracking-normal text-usb-muted"> {hint}</span>}
                 </Label>
             )}
             <Control
