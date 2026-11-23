@@ -58,16 +58,16 @@ export default function ProjectFormModal({
     <ModalShell
       open={open}
       onDismiss={onClose}
-      panelClassName="max-w-2xl border border-usb-border overflow-hidden flex flex-col max-h-[85vh]"
+      panelClassName="max-w-2xl overflow-hidden flex flex-col max-h-[85vh]"
     >
-      <div className="p-4 sm:p-6 border-b border-usb-rule flex justify-between items-center shrink-0">
-        <h2 className="font-heading font-bold text-2xl text-usb-charcoal">
+      <div className="p-4 sm:p-6 border-b-2 border-usb-charcoal bg-usb-gold flex justify-between items-center shrink-0">
+        <h2 className="font-heading font-semibold text-3xl text-usb-ink">
           {isEdit ? 'Edit Project' : 'Post a Project'}
         </h2>
         <button
           onClick={onClose}
           aria-label="Close"
-          className="text-usb-muted hover:text-usb-charcoal transition-colors cursor-pointer text-lg leading-none"
+          className="shrink-0 h-10 w-10 flex items-center justify-center rounded-sm border border-usb-ink text-usb-ink hover:bg-usb-ink hover:text-usb-gold transition-colors duration-150 cursor-pointer text-lg leading-none"
         >
           ✕
         </button>
@@ -110,7 +110,7 @@ export default function ProjectFormModal({
             placeholder="e.g. Must know Python, CS 251 completed..."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-usb-zebra border border-usb-rule p-4 rounded-lg">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-usb-zebra border border-usb-rule p-4 rounded-sm">
             <Field
               id="project-tech-stack"
               name="techStack"
@@ -195,7 +195,7 @@ export default function ProjectFormModal({
           />
         </div>
 
-        <div className="p-4 sm:p-6 pt-3 sm:pt-4 flex justify-end gap-3 border-t border-usb-rule shrink-0 bg-white">
+        <div className="p-4 sm:p-6 pt-3 sm:pt-4 flex justify-end gap-3 border-t-2 border-usb-charcoal shrink-0 bg-usb-surface">
           <Button type="button" variant="neutral" size="sm" onClick={onClose}>
             Cancel
           </Button>

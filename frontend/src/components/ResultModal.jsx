@@ -15,7 +15,7 @@ const ResultModal = ({ result, onClose }) => {
   // Brand tokens only - gold and charcoal - so this reads as part of the site rather than as
   // a generic alert box. The two states stay distinguishable by inverting the tile, which is
   // the same pairing the darkGold buttons use, and the icon carries the meaning. The tile
-  // itself is the w-11 rounded-lg shape used on the CS Research cards and the account page.
+  // itself is a small square, matching the rest of the site's square-cornered controls.
   const tone = isSuccess
     ? { tile: 'bg-usb-gold text-usb-charcoal', Icon: Check }
     : { tile: 'bg-usb-charcoal text-usb-gold', Icon: AlertTriangle };
@@ -24,18 +24,18 @@ const ResultModal = ({ result, onClose }) => {
     <ModalShell
       open={Boolean(result)}
       onDismiss={onClose}
-      panelClassName="max-w-md border border-usb-border overflow-hidden flex flex-col max-h-[85vh]"
+      panelClassName="max-w-md overflow-hidden flex flex-col max-h-[85vh]"
     >
       <div className="p-6 overflow-y-auto">
         <div className="flex items-center gap-3 mb-3">
-          <span className={`w-11 h-11 shrink-0 rounded-lg flex items-center justify-center ${tone.tile}`}>
+          <span className={`w-11 h-11 shrink-0 rounded-sm flex items-center justify-center ${tone.tile}`}>
             <tone.Icon className="w-5 h-5" />
           </span>
-          <h2 className="font-heading font-bold text-xl text-usb-charcoal">{result?.title}</h2>
+          <h2 className="font-heading font-semibold text-2xl text-usb-charcoal">{result?.title}</h2>
         </div>
         <p className="font-body text-usb-charcoal leading-relaxed">{result?.message}</p>
       </div>
-      <div className="px-6 py-4 border-t border-usb-rule flex justify-end shrink-0">
+      <div className="px-6 py-4 border-t-2 border-usb-charcoal flex justify-end shrink-0">
         {/* The site's standard gold CTA - this only dismisses, so it needs no danger styling. */}
         <Button size="sm" onClick={onClose} className="min-w-24">
           OK

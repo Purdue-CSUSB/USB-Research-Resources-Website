@@ -246,41 +246,38 @@ const ResearchProjects = () => {
 
   return (
     <>
-      <PageShell width="max-w-4xl" className="!pb-2">
+      <PageShell width="max-w-7xl" className="!pb-0">
         <PageHeader
+          eyebrow={isLoading ? 'Project board' : `Project board / ${projects.length} open`}
           title="Research"
           accent="Projects"
           lead="Looking to get involved in undergrad research? Browse open projects below, check out the tech stacks, and reach out directly to the project managers to join the team."
-          className="mb-8"
+          className="!mb-8"
         />
-        {/* Fades up with the rest of the page rather than snapping in - the header above and
-            the cards below both animate, so a static button was the odd one out. */}
-        <motion.div {...fadeUp(0, 0.15)} className="text-center">
-          {/* Charcoal rather than gold: this CTA sits centred near the top of the page, which
-              is where the backdrop's gold wedge falls, so a gold button blended into it. */}
-          {/* Always enabled, even at the cap - handleOpenCreate explains the limit in a dialog
-              instead. The helper paragraph that used to sit under here is gone with it. */}
-          <Button variant="darkGold" onClick={handleOpenCreate}>
-            {isAuthenticated ? 'Post a New Project' : 'Log In to Post a Project'}
+        {/* Always enabled, even at the cap - handleOpenCreate explains the limit in a dialog
+            instead of leaving a greyed-out control with no reason attached. */}
+        <motion.div {...fadeUp(3)}>
+          <Button variant="dark" onClick={handleOpenCreate}>
+            {isAuthenticated ? 'Post a new project' : 'Log in to post a project'}
           </Button>
         </motion.div>
       </PageShell>
 
-      {/* pt-12 so the grid isn't crowded up against the Post a New Project button above it. */}
-      <section className="px-6 sm:px-8 pt-12 pb-16">
+      <section className="px-6 sm:px-8 pt-10 pb-20">
         <div className="max-w-7xl mx-auto">
           {isLoading ? (
-            <div className="text-center font-body font-semibold text-usb-muted py-20 animate-pulse">
-              Loading live projects from database...
+            <div role="status" className="eyebrow py-20 animate-pulse">
+              Loading live projects…
             </div>
           ) : projects.length === 0 ? (
-            // Same treatment as the lead paragraph under the page title, so the empty board
-            // reads as part of the page rather than as a greyed-out system message.
-            <div className="font-body text-lg text-usb-charcoal text-center leading-relaxed py-20">
-              No active projects right now. Be the first to post one!
+            <div className="border-t-2 border-usb-charcoal py-16">
+              <p className="font-heading italic font-medium text-3xl text-usb-charcoal">Nothing posted yet.</p>
+              <p className="mt-3 font-body text-lg text-usb-charcoal/80">
+                No active projects right now. Be the first to post one.
+              </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* popLayout takes the exiting card out of flow as it fades, so the cards after
                   it reflow into the gap smoothly rather than jumping the moment it's removed. */}
               <AnimatePresence mode="popLayout">
