@@ -73,7 +73,7 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
           labelRight={
-            <Link to="/forgot-password" className="font-body text-xs font-semibold text-usb-charcoal hover:text-black underline">
+            <Link to="/forgot-password" className="font-body text-xs font-semibold text-usb-charcoal underline decoration-2 decoration-usb-gold underline-offset-4 hover:bg-usb-gold">
               Forgot password?
             </Link>
           }
@@ -84,9 +84,9 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <p className="font-body text-sm text-usb-muted mt-6 text-center">
+      <p className="font-body text-sm text-usb-muted mt-8">
         Don't have an account?{' '}
-        <Link to="/signup" className="font-semibold text-usb-charcoal underline">
+        <Link to="/signup" className="font-semibold text-usb-charcoal underline decoration-2 decoration-usb-gold underline-offset-4 hover:bg-usb-gold">
           Sign up
         </Link>
       </p>

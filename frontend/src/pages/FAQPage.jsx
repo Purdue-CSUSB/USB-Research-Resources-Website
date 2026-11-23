@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CalendarIcon, ChevronDownIcon } from "lucide-react";
+import { CalendarIcon, Plus } from "lucide-react";
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
 import Button from '../components/ui/Button.jsx';
@@ -37,46 +37,46 @@ const accordionData = [
     }
 ];
 
-// An open item is marked with a gold left rule rather than a lift, so a page with several
-// answers expanded still reads as a calm list instead of a stack of floating panels.
-function AccordionItem({ title, content, isOpen, onToggle, index }) {
+// A ruled list rather than a stack of boxes: each question sits between two hairlines with its
+// number on the left, and opening one swaps the plus for a minus and reveals the answer under
+// the question. Nothing lifts or casts a shadow.
+function AccordionItem({ title, content, isOpen, onToggle, index, id }) {
+    const number = String(index + 1).padStart(2, '0');
     return (
-        <motion.div
-            {...fadeUp(index)}
-            className={`bg-white border rounded-xl overflow-hidden transition-colors duration-300 ${
-                isOpen ? 'border-usb-gold shadow-md' : 'border-usb-border'
-            }`}
-        >
-            <button
-                className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-usb-zebra transition-colors duration-200 cursor-pointer"
-                onClick={onToggle}
-                aria-expanded={Boolean(isOpen)}
-            >
-                <span className="font-heading font-bold text-lg text-usb-charcoal">{title}</span>
-                <motion.span
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.25, ease: 'easeInOut' }}
-                    className="shrink-0"
+        <motion.li {...fadeUp(index)} className="border-t border-usb-charcoal">
+            <h2 className="m-0">
+                <button
+                    className="group w-full py-6 text-left grid grid-cols-[2.5rem_1fr_2rem] sm:grid-cols-[3.5rem_1fr_2.5rem] gap-x-4 items-start hover:bg-white focus-visible:bg-white transition-colors duration-150 cursor-pointer"
+                    onClick={onToggle}
+                    aria-expanded={Boolean(isOpen)}
+                    aria-controls={id}
                 >
-                    <ChevronDownIcon className="w-5 h-5 text-usb-gold" />
-                </motion.span>
-            </button>
+                    <span className="eyebrow pt-2">{number}</span>
+                    <span className="font-heading font-semibold text-xl sm:text-2xl leading-snug text-usb-charcoal">
+                        <span className={isOpen ? 'highlight' : 'group-hover:highlight'}>{title}</span>
+                    </span>
+                    <span className="justify-self-end pt-1.5" aria-hidden="true">
+                        <Plus className={`w-6 h-6 transition-transform duration-200 ${isOpen ? 'rotate-45' : ''}`} />
+                    </span>
+                </button>
+            </h2>
             <AnimatePresence initial={false}>
                 {isOpen && (
                     <motion.div
+                        id={id}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeOut', opacity: { duration: 0.2 } }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
                         className="overflow-hidden"
                     >
-                        <div className="px-6 pb-5 pt-1 border-t border-usb-rule">
-                            <p className="font-body text-usb-charcoal leading-relaxed pt-4">{content}</p>
-                        </div>
+                        <p className="pb-8 pl-[3.5rem] sm:pl-[4.5rem] pr-2 sm:pr-14 max-w-prose font-body text-base sm:text-lg leading-relaxed text-usb-charcoal/90">
+                            {content}
+                        </p>
                     </motion.div>
                 )}
             </AnimatePresence>
-        </motion.div>
+        </motion.li>
     );
 }
 
@@ -91,17 +91,19 @@ export default function FAQPage() {
     };
 
     return (
-        <PageShell width="max-w-4xl">
+        <PageShell width="max-w-5xl">
             <PageHeader
-                title="Frequently Asked"
-                accent="Questions"
+                eyebrow="Questions / 07"
+                title="Frequently asked"
+                accent="questions"
                 lead="Find answers to common questions about undergraduate research at Purdue University."
             />
 
-            <div className="space-y-4">
+            <ol className="list-none m-0 p-0 border-b border-usb-charcoal">
                 {accordionData.map((item, index) => (
                     <AccordionItem
                         key={item.title}
+                        id={`faq-answer-${index}`}
                         index={index}
                         title={item.title}
                         content={item.content}
@@ -109,30 +111,36 @@ export default function FAQPage() {
                         onToggle={() => toggleItem(index)}
                     />
                 ))}
-            </div>
+            </ol>
 
             <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, ease: 'easeOut' }}
-                className="mt-16 bg-usb-charcoal rounded-2xl p-8 sm:p-10 text-center"
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+                className="mt-20 bg-usb-charcoal rounded-sm p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end"
             >
-                <h2 className="font-heading font-bold text-2xl sm:text-3xl text-white mb-4">
-                    Need More Help? Schedule an Appointment!
-                </h2>
-                <p className="font-body text-lg text-white/80 mb-8 max-w-2xl mx-auto leading-relaxed">
-                    Still have some questions that weren't answered on this page or in our FAQ Section?
-                </p>
-                <Button
-                    href="https://calendly.com/csstudentaffairs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    size="lg"
-                >
-                    <CalendarIcon className="w-5 h-5" />
-                    Schedule an Appointment with Amber Stanley
-                </Button>
+                <div className="lg:col-span-7">
+                    <p className="eyebrow !text-usb-gold mb-4">Still stuck?</p>
+                    <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-white">
+                        Need more help? <span className="italic font-medium">Book a conversation.</span>
+                    </h2>
+                    <p className="mt-4 font-body text-lg text-white/80 max-w-xl leading-relaxed">
+                        Still have some questions that weren't answered on this page or in our FAQ section?
+                    </p>
+                </div>
+                <div className="lg:col-span-5 lg:justify-self-end">
+                    <Button
+                        href="https://calendly.com/csstudentaffairs"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        size="lg"
+                        arrow
+                    >
+                        <CalendarIcon className="w-5 h-5" aria-hidden="true" />
+                        Meet with Amber Stanley
+                    </Button>
+                </div>
             </motion.div>
         </PageShell>
     );

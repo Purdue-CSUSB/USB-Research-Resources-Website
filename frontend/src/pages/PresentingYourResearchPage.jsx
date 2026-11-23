@@ -1,9 +1,8 @@
-import { ExternalLinkIcon, BookOpenIcon } from "lucide-react";
+import { BookOpenIcon } from "lucide-react";
 // eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
-import Card, { StaticCard } from '../components/ui/Card.jsx';
+import EditorialList from '../components/ui/EditorialList.jsx';
 import PageHeader, { PageShell, SectionHeading } from '../components/ui/PageHeader.jsx';
-import UnderlineSwipe from '../components/ui/UnderlineSwipe.jsx';
 import { fadeUp } from '../components/ui/motion.js';
 
 const conferences = [
@@ -60,95 +59,65 @@ const writingResources = [
     "Writing a research paper"
 ];
 
-// Shared by the conferences and resources lists - same card, different copy.
-function LinkCard({ title, description, link, index }) {
-    return (
-        <Card index={index} padding="p-6 sm:p-8">
-            {/* A gold bar beside the title, sized to the title's own height - the same
-                treatment the Programs cards use, so the two pages read alike. */}
-            <div className="flex items-stretch gap-3 mb-3">
-                <span aria-hidden="true" className="w-1 shrink-0 rounded-full bg-usb-gold" />
-                <a
-                    href={link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-start gap-2 text-usb-charcoal no-underline"
-                >
-                    <span className="relative font-heading font-bold text-xl">
-                        {title}
-                        <UnderlineSwipe color="gold" />
-                    </span>
-                    <ExternalLinkIcon className="w-5 h-5 shrink-0 mt-1 text-usb-muted" />
-                </a>
-            </div>
-            <p className="font-body text-usb-charcoal leading-relaxed">{description}</p>
-        </Card>
-    );
-}
-
 export default function PresentingYourResearchPage() {
+    const conferenceItems = conferences.map((c) => ({ title: c.name, body: c.description, href: c.link }));
+    const resourceItems = resources.map((r) => ({ title: r.title, body: r.description, href: r.link }));
+
     return (
-        <PageShell width="max-w-4xl">
+        <PageShell width="max-w-6xl">
             <PageHeader
-                title="Presenting Your"
-                accent="Research"
+                eyebrow="Share your work"
+                title="Presenting your"
+                accent="research"
                 lead="Share your research with the world! Discover opportunities to present your work and gain valuable feedback from peers and professionals."
             />
 
-            <section className="mb-14">
-                <SectionHeading title="Undergraduate Research" accent="Conferences" />
-                <div className="space-y-6">
-                    {conferences.map((conference, index) => (
-                        <LinkCard key={conference.name} index={index} {...conference} title={conference.name} />
-                    ))}
-                </div>
+            <section className="mb-20">
+                <SectionHeading number="01" title="Undergraduate research" accent="conferences" />
+                <EditorialList items={conferenceItems} />
             </section>
 
-            <section className="mb-14">
-                <SectionHeading title="Research" accent="Showcase" />
-                <div className="grid md:grid-cols-2 gap-8">
+            <section className="mb-20">
+                <SectionHeading number="02" title="Research" accent="showcase" className="mb-8" />
+                <div className="grid md:grid-cols-2 gap-x-10 gap-y-10">
                     {showcase.map((img, index) => (
-                        <Card key={img.src} index={index}>
+                        <motion.figure key={img.src} {...fadeUp(index)} className="m-0">
                             <img
                                 src={img.src}
                                 alt={img.alt}
-                                className={`w-full ${img.imageClass} rounded-xl mb-4`}
+                                className={`w-full ${img.imageClass} rounded-sm border border-usb-border bg-white`}
                             />
-                            <p className="font-body text-sm text-usb-muted text-center">{img.text}</p>
-                        </Card>
+                            <figcaption className="mt-3 font-mono text-xs leading-relaxed text-usb-muted">{img.text}</figcaption>
+                        </motion.figure>
                     ))}
                 </div>
             </section>
 
-            <section className="mb-14">
-                <SectionHeading title="More" accent="Resources" />
-                <div className="space-y-6">
-                    {resources.map((resource, index) => (
-                        <LinkCard key={resource.title} index={index} {...resource} />
-                    ))}
-                </div>
+            <section className="mb-20">
+                <SectionHeading number="03" title="More" accent="resources" />
+                <EditorialList items={resourceItems} />
             </section>
 
             <section>
-                <SectionHeading title="Need Help with" accent="Research Writing?" />
-                <StaticCard padding="p-6 sm:p-8">
-                    <p className="font-body text-usb-charcoal leading-relaxed mb-6">
+                <SectionHeading number="04" title="Need help with" accent="research writing?" />
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6 pt-4">
+                    <p className="lg:col-span-5 font-body text-lg text-usb-charcoal/90 leading-relaxed">
                         Writing about your research can be challenging, but these resources are here to help you craft
                         compelling research papers and abstracts.
                     </p>
-                    <ul className="space-y-3 list-none p-0 m-0">
+                    <ul className="lg:col-span-7 list-none p-0 m-0 border-b border-usb-rule">
                         {writingResources.map((resource, index) => (
                             <motion.li
                                 key={resource}
                                 {...fadeUp(index)}
-                                className="flex items-center gap-3 p-3 bg-usb-zebra border border-usb-rule rounded-lg"
+                                className="flex items-center gap-4 py-4 border-t border-usb-rule font-body text-base text-usb-charcoal"
                             >
-                                <BookOpenIcon className="w-5 h-5 shrink-0 text-usb-gold" />
-                                <span className="font-body text-usb-charcoal">{resource}</span>
+                                <BookOpenIcon className="w-5 h-5 shrink-0 text-usb-charcoal" aria-hidden="true" />
+                                <span>{resource}</span>
                             </motion.li>
                         ))}
                     </ul>
-                </StaticCard>
+                </div>
             </section>
         </PageShell>
     );

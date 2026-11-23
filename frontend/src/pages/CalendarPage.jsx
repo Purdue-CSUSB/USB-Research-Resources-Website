@@ -13,20 +13,21 @@ export default function CalendarPage() {
     return (
         <PageShell width="max-w-6xl">
             <PageHeader
+                eyebrow="Events and deadlines"
                 title="Research"
-                accent="Calendar"
+                accent="calendar"
                 lead="Stay updated with research events, deadlines, and important dates at Purdue University."
             />
 
             <motion.div
-                {...fadeUp(0, 0.15)}
-                className="bg-white border border-usb-border rounded-2xl shadow-lg p-4 sm:p-6"
+                {...fadeUp(3)}
+                className="bg-white border-2 border-usb-charcoal rounded-sm p-2 sm:p-3"
             >
                 {/* calendar.google.com is the one external frame vercel.json's CSP allows. */}
                 <iframe
                     title="Google Calendar"
                     src={`https://calendar.google.com/calendar/embed?src=${calendarId}&ctz=${timeZone}`}
-                    className="w-full rounded-xl border-0"
+                    className="w-full border-0"
                     style={{ height: '600px' }}
                     allowFullScreen
                 />

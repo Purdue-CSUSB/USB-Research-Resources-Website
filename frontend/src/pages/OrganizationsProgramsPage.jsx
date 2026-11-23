@@ -1,7 +1,5 @@
-import { ExternalLinkIcon } from "lucide-react";
-import Card from '../components/ui/Card.jsx';
+import EditorialList from '../components/ui/EditorialList.jsx';
 import PageHeader, { PageShell } from '../components/ui/PageHeader.jsx';
-import UnderlineSwipe from '../components/ui/UnderlineSwipe.jsx';
 
 const organizations = [
     {
@@ -51,38 +49,21 @@ const organizations = [
 ];
 
 export default function OrganizationsProgramsPage() {
+    const items = organizations.map((org) => ({
+        title: org.title,
+        body: org.description,
+        href: org.link
+    }));
+
     return (
-        <PageShell width="max-w-4xl">
+        <PageShell width="max-w-6xl">
             <PageHeader
+                eyebrow={`Directory / ${String(organizations.length).padStart(2, '0')} programs`}
                 title="Research"
-                accent="Organizations & Programs"
+                accent="organizations & programs"
                 lead="Discover the various organizations and programs that support undergraduate research at Purdue University."
             />
-
-            <div className="space-y-6">
-                {organizations.map((org, index) => (
-                    <Card key={org.title} index={index} padding="p-6 sm:p-8">
-                        {/* A gold bar beside the title, sized to the title's own height, so the
-                            heading reads as more than a run of black text. */}
-                        <div className="flex items-stretch gap-3 mb-3">
-                            <span aria-hidden="true" className="w-1 shrink-0 rounded-full bg-usb-gold" />
-                            <a
-                                href={org.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group inline-flex items-start gap-2 text-usb-charcoal no-underline"
-                            >
-                                <span className="relative font-heading font-bold text-xl">
-                                    {org.title}
-                                    <UnderlineSwipe color="gold" />
-                                </span>
-                                <ExternalLinkIcon className="w-5 h-5 shrink-0 mt-1 text-usb-muted" />
-                            </a>
-                        </div>
-                        <p className="font-body text-usb-charcoal leading-relaxed">{org.description}</p>
-                    </Card>
-                ))}
-            </div>
+            <EditorialList items={items} />
         </PageShell>
     );
 }
