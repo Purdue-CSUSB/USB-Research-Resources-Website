@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion } from 'framer-motion';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '../context/useAuth.js';
 import { PROJECT_LIMIT } from '../config.js';
 import ResultModal from '../components/ResultModal.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';

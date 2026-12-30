@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, User, LogOut, LogIn, ChevronDown, Settings } from 'lucide-react'
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../context/useAuth.js'
 import UnderlineSwipe from './ui/UnderlineSwipe.jsx'
 
 // Minimum breathing room between the wordmark and the link row before we are
