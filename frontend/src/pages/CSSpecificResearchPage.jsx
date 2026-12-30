@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import EditorialList from '../components/ui/EditorialList.jsx';
 import PageHeader, { PageShell, SectionHeading } from '../components/ui/PageHeader.jsx';
 
@@ -30,6 +31,29 @@ const researchResources = [
     }
 ];
 
+const programs = [
+    {
+        title: "The Data Mine",
+        href: "https://datamine.purdue.edu/",
+        body: "Company-sponsored data science projects that run for a semester: data modeling, visualization, machine learning and more, with presentations at the CoRec at the end."
+    },
+    {
+        title: "EPICS computer science teams",
+        href: "https://engineering.purdue.edu/EPICS/teams?tags=Computer+Science",
+        body: "Build real software for community partners: web and mobile apps, databases, data analysis and automation."
+    },
+    {
+        title: "Vertically Integrated Projects (VIP)",
+        href: "https://engineering.purdue.edu/VIP",
+        body: "Research and design teams, often hardware and embedded focused, in areas like robotics, music and racing."
+    },
+    {
+        title: "First-Time Researcher (FTR) Fellowship",
+        href: "https://engineering.purdue.edu/Engr/Research/EURO/programs/ftr",
+        body: "Join a research lab with little or no experience. CS work can be in AI/ML, systems, cybersecurity, data science, HCI and more, with a $500 stipend."
+    }
+];
+
 export default function CSSpecificResearchPage() {
     const items = researchResources.map((resource) => ({
         title: resource.title,
@@ -48,12 +72,14 @@ export default function CSSpecificResearchPage() {
             />
             <EditorialList items={items} />
 
-            {/* Placeholder until the CS 193 research slides are uploaded; their content will be
-                pulled out into this section and the other pages where it fits. */}
             <section className="mt-20">
-                <SectionHeading title="Research" accent="slides" />
-                <p className="pt-4 font-body text-lg text-usb-charcoal/80">
-                    Slides from the CS 193 research session are coming soon.
+                <SectionHeading title="Programs CS students" accent="join" className="mb-0" />
+                <EditorialList items={programs} />
+                <p className="pt-6 font-body text-lg text-usb-charcoal/80">
+                    See every option on the{' '}
+                    <Link to="/organizations-and-programs" className="font-semibold text-usb-charcoal underline decoration-2 decoration-usb-gold underline-offset-4 hover:bg-usb-gold">
+                        Programs page
+                    </Link>.
                 </p>
             </section>
         </PageShell>

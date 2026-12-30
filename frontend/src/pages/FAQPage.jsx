@@ -36,7 +36,7 @@ const accordionData = [
     {
         id: 'credit-or-pay',
         title: 'Can I get credit or pay for my research?',
-        content: 'Yes. Some research projects have you sign up for 1-3 credits, and those may count toward your plan of study. Ask your advisor whether research credits can apply to your graduation requirements. Some projects are also paid, so read each project description to check.'
+        content: 'Yes. Some research projects have you sign up for 1-3 credits, and those may count toward your plan of study. Ask your advisor whether research credits can apply to your graduation requirements. CURE courses give class credit for research. Some options also pay: SURF is a paid summer program, and the First-Time Researcher Fellowship comes with a $500 stipend. For other projects, read the description to check.'
     }
 ];
 
