@@ -11,6 +11,7 @@
     "api": "vercel dev",
     "build": "npm run build --workspace frontend",
     "scrape": "node --env-file-if-exists=.env backend/scripts/scrape.js",
+    "scrape:dump": "bash backend/scripts/dumpEvents.sh",
     "keepalive": "node --env-file-if-exists=.env backend/scripts/keepDatabaseAwake.js",
     "ensure-indexes": "node --env-file-if-exists=.env backend/scripts/ensureIndexes.js"
   },

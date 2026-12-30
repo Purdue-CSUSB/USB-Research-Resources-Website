@@ -99,7 +99,7 @@ export function parseProjectInput(body) {
 
 // Moderation runs against Groq's free-tier API - no cost at this project's volume, and it
 // keeps working once deployed (unlike a local-only model, which needs this machine running).
-function getModerationClient() {
+export function getModerationClient() {
   return {
     client: new OpenAI({
       baseURL: requireEnv('GROQ_BASE_URL'),

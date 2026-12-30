@@ -31,7 +31,7 @@ api/                the serverless endpoints - each file IS one HTTP route
 backend/            everything server-side that isn't an endpoint
   lib/              db, auth, mailer, rate limiting, http helpers, env, constants
   prompts/          the AI moderation system prompt
-  scrapers/         Purdue event sources -> Google Calendar
+  scrapers/         Purdue event sources -> keyword filter -> model -> Google Calendar
   scripts/          entry points for the npm scripts and both GitHub Actions:
                     scrape.js, keepDatabaseAwake.js, ensureIndexes.js
   package.json      the server-side dependencies
@@ -95,7 +95,7 @@ Which variables matter for which task:
 | Anything touching the API | `MONGODB_URI`, `MONGODB_DB`, `JWT_SECRET`, `JWT_TTL` |
 | Signup / password reset | ...plus `SMTP_*` |
 | Submitting a project | ...plus `GROQ_*` and `ADMIN_EMAIL` |
-| `npm run scrape` | `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY` |
+| `npm run scrape` | `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GROQ_API_KEY`, `GROQ_BASE_URL`, `GROQ_MODEL` |
 
 ### 3. Point at a database
 
@@ -142,6 +142,8 @@ and prod.
 |---|---|
 | `npm run ensure-indexes` | Create/verify the MongoDB indexes (idempotent) |
 | `npm run scrape` | Run the calendar sync by hand |
+| `npm run scrape -- --dry-run` | Print what the sync would add, without writing |
+| `npm run scrape:dump` | Save the raw event feeds to `backend/scrape-output/` |
 | `npm run keepalive` | Ping the deployed API so Atlas stays awake (needs `SITE_URL`) |
 | `npm run build` | Production build of the frontend |
 | `npm run api` | Shorthand for `vercel dev` |
@@ -196,6 +198,7 @@ Runs `npm run scrape` → [backend/scripts/scrape.js](backend/scripts/scrape.js)
 research events into the Google Calendar the site embeds. Needs two repository **secrets**:
 - `GOOGLE_CLIENT_EMAIL`
 - `GOOGLE_PRIVATE_KEY` (paste the full multi-line PEM — see the note below)
+- `GROQ_API_KEY`, `GROQ_BASE_URL`, `GROQ_MODEL` (the model that decides which events are relevant)
 
 The calendar id isn't a secret — it's public in the embed URL — so it lives in
 [backend/lib/constants.js](backend/lib/constants.js) instead.
