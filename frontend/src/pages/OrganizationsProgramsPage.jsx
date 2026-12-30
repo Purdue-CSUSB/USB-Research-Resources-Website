@@ -5,7 +5,7 @@ const organizations = [
     {
         title: "Office of Undergraduate Research (OUR)",
         link: "https://www.purdue.edu/undergrad-research/",
-        description: "OUR provides a lot of great information on their website. A few places to start include the 'Students' and 'Conferences' tabs. You can also Search Opportunities to find research opportunities available in the various colleges.",
+        description: "OUR has a lot of great information on its website. Good places to start are the 'Students' and 'Conferences' tabs. You can also use Search Opportunities to find research openings across the colleges.",
         searchLink: "https://www.purdue.edu/undergrad-research/students/search-opportunities.php"
     },
     {
@@ -16,7 +16,7 @@ const organizations = [
     {
         title: "John Martinson Honors College (JMHC)",
         link: "https://honors.purdue.edu/current-students/Undergraduate-Research/index.php",
-        description: "Students in the JMHC have access to many different resources and opportunities related to research - students may apply for grants, receive regular announcements about new research opportunities, and join communities that cultivate experiential learning in different interdisciplinary themes.",
+        description: "Students in the JMHC have access to many different resources and opportunities related to research: students may apply for grants, receive regular announcements about new research opportunities, and join communities that cultivate experiential learning in different interdisciplinary themes.",
         fellowshipLink: "https://honors.purdue.edu/current-students/Undergraduate-Research/Undergraduate%20Research%20Fellowship.php"
     },
     {
@@ -40,11 +40,6 @@ const organizations = [
         title: "Summer Stay Scholars",
         link: "https://www.purdue.edu/summerstay/",
         description: "Through the Summer Stay Scholars program, students can combine coursework with a research or internship experience."
-    },
-    {
-        title: "ML@Purdue Projects",
-        link: "https://mlpurdue.com/projects/",
-        description: "Student-led machine learning research projects that you can apply to join, each run by a mentor who leads the team through a semester or more of hands-on work."
     }
 ];
 

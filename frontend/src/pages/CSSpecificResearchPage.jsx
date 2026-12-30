@@ -1,38 +1,32 @@
 import EditorialList from '../components/ui/EditorialList.jsx';
-import PageHeader, { PageShell } from '../components/ui/PageHeader.jsx';
+import PageHeader, { PageShell, SectionHeading } from '../components/ui/PageHeader.jsx';
 
 const researchResources = [
     {
-        title: "USB Student Projects Board",
+        title: "Join or share a project",
         link: "/projects",
         // The only entry that points inside this app, so it routes rather than opening a tab.
         internal: true,
-        description: "A live, centralized database of approved student research projects, tech initiatives, and collaborative opportunities within the department.",
-        help: "If you want to apply to join research on campus."
+        description: "The USB project board: browse approved student research projects and tech initiatives in the department, or post your own to find teammates.",
+        help: "If you want to join a research project on campus, or need people for one you're running."
     },
     {
-        title: "Undergraduate Research Opportunities with CS Professor",
+        title: "Undergraduate research opportunities with CS professors",
         link: "https://www.cs.purdue.edu/corporate/employment/cs%20research.html",
-        description: "An updated list of research projects with CS professors who are seeking undergraduate researchers.",
-        help: "If you already have an interest in a specific research area or would like to work with a certain professor on a project."
+        description: "An up-to-date list of research projects with CS professors who are looking for undergraduate researchers.",
+        help: "If you already have a research area in mind, or want to work with a specific professor."
     },
     {
-        title: "CS Departmental Research Areas",
+        title: "CS departmental research areas",
         link: "https://www.cs.purdue.edu/research/index.html",
-        description: "A summary of the 14 major research areas within the CS Department and the supporting faculty for each.",
-        help: "If you do not have a specific research area or professor in mind yet but want to explore all the options available in the Department."
+        description: "A summary of the 14 major research areas in the CS department and the faculty in each.",
+        help: "If you don't have a research area or professor in mind yet and want to explore everything the department offers."
     },
     {
-        title: "Research Seminars",
+        title: "Research seminars",
         link: "https://www.cs.purdue.edu/research/seminars.html",
-        description: "An updated list of various CS-Related seminar series and colloquiums.",
-        help: "If you want to hear about the latest CS Department research directly from faculty."
-    },
-    {
-        title: "Computational Science Undergrad Research Brightspace Page",
-        link: "https://purdue.brightspace.com/d2l/login?sessionExpired=1&target=%2fd2l%2fle%2fcontent%2f910376%2fviewContent%2f13784501%2fView",
-        description: "A list of all the undergraduate research programs that offer CS-related projects.",
-        help: "If you want an overview of all the possible CS-related research opportunities across the university."
+        description: "An up-to-date list of CS seminar series and colloquia.",
+        help: "If you want to hear about the latest CS research directly from faculty."
     }
 ];
 
@@ -47,12 +41,21 @@ export default function CSSpecificResearchPage() {
     return (
         <PageShell width="max-w-6xl">
             <PageHeader
-                eyebrow="Computer science / 05 resources"
+                eyebrow={`Computer science / ${String(researchResources.length).padStart(2, '0')} resources`}
                 title="CS-specific"
                 accent="research"
-                lead="Interested in doing undergraduate research related to your CS/DS/AI Degree but don't know where to start? Check out this list of helpful resources to learn more!"
+                lead="Interested in undergraduate research related to your CS, DS or AI degree but don't know where to start? These resources are a good place to begin."
             />
             <EditorialList items={items} />
+
+            {/* Placeholder until the CS 193 research slides are uploaded; their content will be
+                pulled out into this section and the other pages where it fits. */}
+            <section className="mt-20">
+                <SectionHeading title="Research" accent="slides" />
+                <p className="pt-4 font-body text-lg text-usb-charcoal/80">
+                    Slides from the CS 193 research session are coming soon.
+                </p>
+            </section>
         </PageShell>
     );
 }

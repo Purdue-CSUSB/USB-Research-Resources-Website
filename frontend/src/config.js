@@ -20,3 +20,15 @@ export const GOOGLE_CALENDAR_ID =
   '04165af12aa6a32e489954a33c67ea5abde441448456f1e8cbfecb34306aae16@group.calendar.google.com';
 
 export const CALENDAR_TIMEZONE = 'America/Indiana/Indianapolis';
+
+// Advisors students can book through BoilerConnect. Paste each person's booking link into `url`;
+// a button appears on the FAQ page for every entry that has one.
+// TODO: BoilerConnect links for Jermaine, Amber and Preethi.
+export const ADVISORS = [
+  { name: 'Jermaine', url: '' },
+  { name: 'Amber', url: '' },
+  { name: 'Preethi', url: '' }
+];
+
+// Shown until the links above are filled in, so there is always a way to book.
+export const FALLBACK_BOOKING_URL = 'https://calendly.com/csstudentaffairs';

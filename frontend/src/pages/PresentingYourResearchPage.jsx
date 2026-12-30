@@ -1,4 +1,3 @@
-import { BookOpenIcon } from "lucide-react";
 // eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 import EditorialList from '../components/ui/EditorialList.jsx';
@@ -52,16 +51,37 @@ const showcase = [
 ];
 
 const writingResources = [
-    "Journal of Purdue Undergraduate Research - Tips for Authors",
-    "Purdue Online Writing Lab (OWL)",
-    "Research and Citation Resources",
-    "Writing scientific abstracts presentation",
-    "Writing a research paper"
+    {
+        title: "JPUR tips for authors",
+        description: "The Journal of Purdue Undergraduate Research's advice on writing and proofreading your paper.",
+        link: "https://docs.lib.purdue.edu/jpur/tips_for_authors.html"
+    },
+    {
+        title: "Purdue Online Writing Lab (OWL)",
+        description: "Purdue's free writing guides, from grammar to full research papers.",
+        link: "https://owl.purdue.edu/owl/purdue_owl.html"
+    },
+    {
+        title: "Research and citation resources",
+        description: "How to conduct research, use sources and cite them in APA, MLA, Chicago and other styles.",
+        link: "https://owl.purdue.edu/owl/research_and_citation/resources.html"
+    },
+    {
+        title: "Writing scientific abstracts",
+        description: "An OWL presentation on what belongs in an abstract and how to write one.",
+        link: "https://owl.purdue.edu/owl/research_and_citation/using_research/writing_scientific_abstracts_presentation.html"
+    },
+    {
+        title: "Writing a research paper",
+        description: "A step-by-step OWL guide to planning and writing a research paper.",
+        link: "https://owl.purdue.edu/owl/general_writing/common_writing_assignments/research_papers/index.html"
+    }
 ];
 
 export default function PresentingYourResearchPage() {
     const conferenceItems = conferences.map((c) => ({ title: c.name, body: c.description, href: c.link }));
     const resourceItems = resources.map((r) => ({ title: r.title, body: r.description, href: r.link }));
+    const writingItems = writingResources.map((r) => ({ title: r.title, body: r.description, href: r.link }));
 
     return (
         <PageShell width="max-w-6xl">
@@ -100,24 +120,11 @@ export default function PresentingYourResearchPage() {
 
             <section>
                 <SectionHeading number="04" title="Need help with" accent="research writing?" />
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6 pt-4">
-                    <p className="lg:col-span-5 font-body text-lg text-usb-charcoal/90 leading-relaxed">
-                        Writing about your research can be challenging, but these resources are here to help you craft
-                        compelling research papers and abstracts.
-                    </p>
-                    <ul className="lg:col-span-7 list-none p-0 m-0 border-b border-usb-rule">
-                        {writingResources.map((resource, index) => (
-                            <motion.li
-                                key={resource}
-                                {...fadeUp(index)}
-                                className="flex items-center gap-4 py-4 border-t border-usb-rule font-body text-base text-usb-charcoal"
-                            >
-                                <BookOpenIcon className="w-5 h-5 shrink-0 text-usb-charcoal" aria-hidden="true" />
-                                <span>{resource}</span>
-                            </motion.li>
-                        ))}
-                    </ul>
-                </div>
+                <p className="py-4 max-w-2xl font-body text-lg text-usb-charcoal/90 leading-relaxed">
+                    Writing about your research can be challenging. These resources will help you write strong
+                    research papers and abstracts.
+                </p>
+                <EditorialList items={writingItems} />
             </section>
         </PageShell>
     );

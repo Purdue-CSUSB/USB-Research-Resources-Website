@@ -1,49 +1,52 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { CalendarIcon, Plus } from "lucide-react";
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
 import Button from '../components/ui/Button.jsx';
 import PageHeader, { PageShell } from '../components/ui/PageHeader.jsx';
 import { fadeUp } from '../components/ui/motion.js';
+import { ADVISORS, FALLBACK_BOOKING_URL } from '../config.js';
 
 const accordionData = [
     {
         title: 'Why should I join a research project?',
-        content: 'A research project can provide you with a lot of experiences and skills. Similar to a job or internship, you will be working with different resources and technologies which you can use to gain experience and add to your resume. As well, you can explore other disciplines at Purdue like Biology, Astronomy, History, and much more!'
+        content: 'A research project can give you a lot of experience and new skills. Similar to a job or internship, you will be working with different resources and technologies which you can use to gain experience and add to your resume. You can also explore other disciplines at Purdue like Biology, Astronomy, History, and more!'
     },
     {
         title: 'How do I find a research project?',
-        content: 'You can check out our page here to find more about all the possible opportunities available! We have listed the different research orgs/programs available. If you want to find a project on your own, you can search up professors working in the field in which you want to and email them with your CV/Resume and a message.'
+        content: 'Start with the Programs page, which lists the research organizations and programs at Purdue, or browse the project board. If you want to find a project on your own, look up professors working in the field you\'re interested in and email them a short message with your CV or resume.'
     },
     {
         title: 'What is CS research?',
-        content: 'CS Research can vary. It can be theoretical, analytical, or anything you can think of. Since CS is so versatile, it can be applied to any discipline. If you like digging into the theoretical concept of CS, that\'s a route that is available. Or if you like to leverage CS to discover trends, patterns, etc, that\'s also another route available. Depending on your preference, there is something for everyone in CS research'
+        content: 'CS research can take many forms: theoretical, analytical and more. Since CS is so versatile, it can be applied to any discipline. If you like digging into the theory of CS, that\'s one route. If you like using CS to discover trends and patterns, that\'s another. Whatever you prefer, there is something for everyone in CS research.'
     },
     {
         title: 'What are the different types of research I can be involved in?',
-        content: 'At Purdue, there are a vast amount of openings for all different openings. You can do only coding, you can do hands-on work with tech, or you can do something not related to CS! It\'s mainly about finding what kind of research you are interested in. Almost any type of research is available at Purdue.'
+        content: 'Purdue has openings of many kinds. You can do pure coding, hands-on work with hardware, or something outside CS entirely. The main thing is finding the kind of research that interests you.'
     },
     {
         title: 'Do I need a lot of experience to join a project?',
-        content: 'Depending on the project, experience level may matter. However, for most projects, a lot of people are looking for motivated students. If you see a project and you believe you have relevant skills, you should definitely apply!'
+        content: 'Depending on the project, experience level may matter. However, most projects are looking for motivated students. If you see a project and you believe you have relevant skills, you should definitely apply!'
     },
     {
         title: 'How can I present my research?',
-        content: 'Purdue holds Undergraduate Research Conferences every semester for students to present their research. You can showcase your work in a panel or to judges walking by. As well, you can publish your completed Research Paper to the Journal of Purdue Undergraduate Research to make it available to the public.'
+        content: 'Purdue holds undergraduate research conferences where students present their work, either in a talk or to judges at a poster. You can also publish a finished paper in the Journal of Purdue Undergraduate Research to make it available to the public.'
     },
     {
-        title: 'Can I get credits/paid for my Research?',
-        content: 'Yes! Some research projects require you to sign up for 1-3 credits to add to your schedule, and some may be transferable to your plan of study. Talk to your advisor more about whether credits from research can be applied towards your graduation. As well, you can get paid for some research projects. Make sure to read the description of the projects to see if they will pay you.'
+        id: 'credit-or-pay',
+        title: 'Can I get credit or pay for my research?',
+        content: 'Yes. Some research projects have you sign up for 1-3 credits, and those may count toward your plan of study. Ask your advisor whether research credits can apply to your graduation requirements. Some projects are also paid, so read each project description to check.'
     }
 ];
 
 // A ruled list rather than a stack of boxes: each question sits between two hairlines with its
 // number on the left, and opening one swaps the plus for a minus and reveals the answer under
 // the question. Nothing lifts or casts a shadow.
-function AccordionItem({ title, content, isOpen, onToggle, index, id }) {
+function AccordionItem({ title, content, isOpen, onToggle, index, id, anchor }) {
     const number = String(index + 1).padStart(2, '0');
     return (
-        <motion.li {...fadeUp(index)} className="border-t border-usb-charcoal">
+        <motion.li {...fadeUp(index)} id={anchor} className="scroll-mt-24 border-t border-usb-charcoal">
             <h2 className="m-0">
                 <button
                     className="group w-full py-6 text-left grid grid-cols-[2.5rem_1fr_2rem] sm:grid-cols-[3.5rem_1fr_2.5rem] gap-x-4 items-start hover:bg-white focus-visible:bg-white transition-colors duration-150 cursor-pointer"
@@ -80,8 +83,19 @@ function AccordionItem({ title, content, isOpen, onToggle, index, id }) {
     );
 }
 
+const bookable = ADVISORS.filter((advisor) => advisor.url);
+
 export default function FAQPage() {
-    const [openItems, setOpenItems] = useState({});
+    const { hash } = useLocation();
+    const linked = accordionData.findIndex((item) => item.id && `#${item.id}` === hash);
+    const [openItems, setOpenItems] = useState(() => (linked >= 0 ? { [linked]: true } : {}));
+
+    // App scrolls to the top on every route change, so wait a beat before jumping to the anchor.
+    useEffect(() => {
+        if (linked < 0) return;
+        const timer = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 250);
+        return () => clearTimeout(timer);
+    }, [hash, linked]);
 
     const toggleItem = (index) => {
         setOpenItems(prev => ({
@@ -104,6 +118,7 @@ export default function FAQPage() {
                     <AccordionItem
                         key={item.title}
                         id={`faq-answer-${index}`}
+                        anchor={item.id}
                         index={index}
                         title={item.title}
                         content={item.content}
@@ -126,20 +141,23 @@ export default function FAQPage() {
                         Need more help? <span className="italic font-medium">Book a conversation.</span>
                     </h2>
                     <p className="mt-4 font-body text-lg text-white/80 max-w-xl leading-relaxed">
-                        Still have some questions that weren't answered on this page or in our FAQ section?
+                        Still have questions this page didn't answer? Book time with an advisor.
                     </p>
                 </div>
-                <div className="lg:col-span-5 lg:justify-self-end">
-                    <Button
-                        href="https://calendly.com/csstudentaffairs"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        size="lg"
-                        arrow
-                    >
-                        <CalendarIcon className="w-5 h-5" aria-hidden="true" />
-                        Meet with Amber Stanley
-                    </Button>
+                <div className="lg:col-span-5 flex flex-col gap-3 lg:items-end">
+                    {bookable.length > 0 ? (
+                        bookable.map((advisor) => (
+                            <Button key={advisor.name} href={advisor.url} target="_blank" rel="noopener noreferrer" arrow>
+                                <CalendarIcon className="w-5 h-5" aria-hidden="true" />
+                                Meet with {advisor.name}
+                            </Button>
+                        ))
+                    ) : (
+                        <Button href={FALLBACK_BOOKING_URL} target="_blank" rel="noopener noreferrer" size="lg" arrow>
+                            <CalendarIcon className="w-5 h-5" aria-hidden="true" />
+                            Book an appointment
+                        </Button>
+                    )}
                 </div>
             </motion.div>
         </PageShell>
