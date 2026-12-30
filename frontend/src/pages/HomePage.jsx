@@ -110,7 +110,7 @@ export default function HomePage() {
                             to="/projects"
                             tone="gold"
                             large
-                            span="sm:col-span-2 lg:col-span-4 lg:row-span-2"
+                            span="sm:col-span-2 lg:col-span-4"
                             sticker={<Sticker>Open now</Sticker>}
                             title="Join or share a project"
                             body="Browse research projects accepting students right now, or post your own and find teammates."
@@ -123,7 +123,6 @@ export default function HomePage() {
                             )}
                         </BentoTile>
                         <BentoTile to="/faq" span="lg:col-span-2" title="Start with the FAQ" body="Why join a project and how to find one." />
-                        <BentoTile to="/faq#credit-or-pay" tone="dark" span="lg:col-span-2" title="Credit or pay?" body="Yes, some research counts for credit and some is paid." />
                         <BentoTile to="/organizations-and-programs" span="lg:col-span-2" title="Programs" body="Purdue offices and funded programs for undergraduates." />
                         <BentoTile to="/cs-specific-research" span="lg:col-span-2" title="CS research" body="Faculty openings, research areas and seminars." />
                         <BentoTile to="/calendar" tone="dark" span="lg:col-span-2" title="What's coming up" body="Research events and deadlines on the calendar." />
