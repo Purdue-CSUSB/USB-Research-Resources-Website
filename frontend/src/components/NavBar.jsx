@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, User, LogOut, LogIn, ChevronDown, Settings } from 'lucide-react'
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../context/useAuth.js'
 import UnderlineSwipe from './ui/UnderlineSwipe.jsx'
 
 // Minimum breathing room between the wordmark and the link row before we are
@@ -29,12 +29,12 @@ const navLinks = [
 // space; the row is measured below, so this is the largest type that still keeps all seven
 // links plus the account control on one line at a typical laptop width.
 const linkClass =
-    'group inline-flex items-center px-2 py-2 font-body text-base text-usb-ink whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-black/60'
+    'group inline-flex items-center px-2 py-2 font-body text-[0.9375rem] text-usb-charcoal whitespace-nowrap rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-usb-charcoal'
 
 // Controls (the account button, the hamburger) get a subtle wash on hover since they have no
 // text to underline.
 const controlClass =
-    'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-body font-semibold text-base text-usb-ink whitespace-nowrap transition-colors duration-200 hover:bg-black/10 outline-none focus-visible:ring-2 focus-visible:ring-black/60 cursor-pointer'
+    'inline-flex items-center gap-1.5 px-4 py-2 min-h-10 rounded-sm border border-usb-charcoal font-body font-semibold text-[0.9375rem] text-usb-charcoal whitespace-nowrap transition-colors duration-150 hover:bg-usb-charcoal hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-usb-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-usb-surface cursor-pointer'
 
 export default function NavBar() {
     const location = useLocation()
@@ -132,28 +132,26 @@ export default function NavBar() {
         setIsMenuOpen(false)
     }
 
-    // The active page keeps its underline permanently drawn instead of getting a filled pill.
-    // On a gold bar a filled state would have to introduce a colour the main site doesn't use.
+    // The active page keeps a gold bar permanently drawn under its label; hovering any other
+    // link draws the same bar. aria-current is added on the <Link> itself.
     const navLabel = (label, active) => (
-        <span className={`relative ${active ? 'font-bold' : 'font-semibold'}`}>
+        <span className={`relative ${active ? 'font-semibold' : 'font-medium'}`}>
             {label}
-            <UnderlineSwipe color="ink" active={active} />
+            <UnderlineSwipe color="gold" active={active} />
         </span>
     )
 
     return (
         <motion.nav
-            className="fixed top-0 left-0 right-0 bg-usb-gold shadow-lg z-50"
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="fixed top-0 left-0 right-0 bg-usb-surface border-b-2 border-usb-charcoal z-50"
+            aria-label="Main"
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
-                <div ref={rowRef} className={`relative flex items-center justify-between h-20 ${isCompact ? 'gap-4' : 'gap-6'}`}>
+                <div ref={rowRef} className={`relative flex items-center justify-between h-[4.5rem] ${isCompact ? 'gap-4' : 'gap-6'}`}>
                     <Link
                         ref={brandRef}
                         to="/"
-                        className="flex items-center gap-3 min-w-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-black/60"
+                        className="flex items-center gap-3 min-w-0 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-usb-charcoal"
                         onClick={closeMenu}
                     >
                         {/* The square icon mark rather than the long logo: it's the same art
@@ -162,7 +160,7 @@ export default function NavBar() {
                         <img
                             src="/usb/usb-icon.webp"
                             alt="Purdue USB"
-                            className="h-10 w-10 shrink-0 object-contain"
+                            className="h-10 w-10 shrink-0 object-contain rounded-sm"
                             draggable={false}
                         />
                         {/* The truncate is a last resort - the step down under
@@ -170,7 +168,7 @@ export default function NavBar() {
                             narrowest phones. */}
                         <span
                             ref={brandTextRef}
-                            className="font-heading font-bold text-usb-ink select-none text-base sm:text-lg max-[359px]:text-sm truncate"
+                            className="font-heading font-semibold text-usb-charcoal select-none text-lg sm:text-xl max-[359px]:text-base truncate"
                         >
                             Research Resources
                         </span>
@@ -178,7 +176,12 @@ export default function NavBar() {
 
                     <div ref={linksRef} className={`${isCompact ? 'hidden' : 'flex'} items-center gap-2`}>
                         {navLinks.map((item) => (
-                            <Link key={item.path} to={item.path} className={linkClass}>
+                            <Link
+                                key={item.path}
+                                to={item.path}
+                                className={linkClass}
+                                aria-current={isActive(item.path) ? 'page' : undefined}
+                            >
                                 {navLabel(item.label, isActive(item.path))}
                             </Link>
                         ))}
@@ -202,11 +205,11 @@ export default function NavBar() {
                                 <AnimatePresence>
                                     {isUserMenuOpen && (
                                         <motion.div
-                                            initial={{ opacity: 0, y: -8 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0, y: -8 }}
+                                            initial={{ opacity: 0 }}
+                                            animate={{ opacity: 1 }}
+                                            exit={{ opacity: 0 }}
                                             transition={{ duration: 0.15 }}
-                                            className="absolute right-0 top-full mt-2 w-56 bg-white border border-usb-border rounded-lg shadow-xl overflow-hidden"
+                                            className="absolute right-0 top-full mt-2 w-56 bg-usb-surface border-2 border-usb-charcoal rounded-sm overflow-hidden"
                                         >
                                             <div className="px-4 py-3 border-b border-usb-rule font-body text-sm font-semibold text-usb-muted break-words">
                                                 {username}
@@ -214,14 +217,14 @@ export default function NavBar() {
                                             <Link
                                                 to="/account"
                                                 onClick={() => setIsUserMenuOpen(false)}
-                                                className="flex items-center gap-2 px-4 py-3 font-body text-sm font-semibold text-usb-charcoal hover:bg-usb-gold/30 transition-colors duration-200"
+                                                className="flex items-center gap-2 px-4 py-3 font-body text-sm font-semibold text-usb-charcoal hover:bg-usb-gold transition-colors duration-150"
                                             >
                                                 <Settings className="w-4 h-4 shrink-0" />
                                                 <span>Account</span>
                                             </Link>
                                             <button
                                                 onClick={handleLogout}
-                                                className="flex items-center gap-2 w-full px-4 py-3 font-body text-sm font-semibold text-usb-charcoal hover:bg-red-50 hover:text-red-700 transition-colors duration-200 cursor-pointer"
+                                                className="flex items-center gap-2 w-full px-4 py-3 font-body text-sm font-semibold text-usb-charcoal hover:bg-usb-charcoal hover:text-white transition-colors duration-150 cursor-pointer"
                                             >
                                                 <LogOut className="w-4 h-4 shrink-0" />
                                                 <span>Log Out</span>
@@ -242,29 +245,28 @@ export default function NavBar() {
                         onClick={toggleMenu}
                         aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
                         aria-expanded={isMenuOpen}
-                        className={`${isCompact ? 'flex' : 'hidden'} items-center shrink-0 p-2 rounded-lg text-usb-ink hover:bg-black/10 outline-none focus-visible:ring-2 focus-visible:ring-black/60 cursor-pointer`}
-                        whileTap={{ scale: 0.9 }}
+                        className={`${isCompact ? 'flex' : 'hidden'} items-center justify-center shrink-0 h-11 w-11 rounded-sm border border-usb-charcoal text-usb-charcoal hover:bg-usb-charcoal hover:text-white transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-usb-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-usb-surface cursor-pointer`}
                     >
                         <AnimatePresence mode="wait" initial={false}>
                             {isMenuOpen ? (
                                 <motion.div
                                     key="close"
-                                    initial={{ rotate: -90, opacity: 0 }}
-                                    animate={{ rotate: 0, opacity: 1 }}
-                                    exit={{ rotate: 90, opacity: 0 }}
-                                    transition={{ duration: 0.3 }}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.15 }}
                                 >
-                                    <X className="w-7 h-7" />
+                                    <X className="w-6 h-6" />
                                 </motion.div>
                             ) : (
                                 <motion.div
                                     key="menu"
-                                    initial={{ rotate: 90, opacity: 0 }}
-                                    animate={{ rotate: 0, opacity: 1 }}
-                                    exit={{ rotate: -90, opacity: 0 }}
-                                    transition={{ duration: 0.3 }}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.15 }}
                                 >
-                                    <Menu className="w-7 h-7" />
+                                    <Menu className="w-6 h-6" />
                                 </motion.div>
                             )}
                         </AnimatePresence>
@@ -274,24 +276,24 @@ export default function NavBar() {
                 <AnimatePresence>
                     {isMenuOpen && isCompact && (
                         <motion.div
-                            className="overflow-hidden border-t border-black/10 -mx-4 sm:-mx-6 bg-usb-gold"
+                            className="overflow-hidden border-t border-usb-charcoal -mx-4 sm:-mx-6 bg-usb-surface"
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                             transition={{ duration: 0.3 }}
                         >
                             {/* Capped so a short landscape window can still scroll the panel. */}
-                            <div className="flex flex-col max-h-[calc(100vh-80px)] overflow-y-auto">
+                            <div className="flex flex-col max-h-[calc(100vh-4.5rem)] overflow-y-auto">
                                 {navLinks.map((item, index) => (
                                     <motion.div
                                         key={item.path}
-                                        initial={{ x: -20, opacity: 0 }}
-                                        animate={{ x: 0, opacity: 1 }}
-                                        transition={{ delay: index * 0.06, duration: 0.3 }}
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        transition={{ delay: index * 0.03, duration: 0.2 }}
                                     >
                                         <Link
                                             to={item.path}
-                                            className="group block px-6 py-4 font-body text-lg text-usb-ink border-b border-black/10 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/60"
+                                            className="group block px-6 py-4 font-heading text-2xl text-usb-charcoal border-b border-usb-rule outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-usb-charcoal"
                                             onClick={closeMenu}
                                         >
                                             {navLabel(item.label, isActive(item.path))}
@@ -307,13 +309,13 @@ export default function NavBar() {
                                         <Link
                                             to="/account"
                                             onClick={closeMenu}
-                                            className="group block px-6 py-4 font-body text-lg text-usb-ink border-b border-black/10 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/60"
+                                            className="group block px-6 py-4 font-heading text-2xl text-usb-charcoal border-b border-usb-rule outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-usb-charcoal"
                                         >
                                             {navLabel('Account', isActive('/account'))}
                                         </Link>
                                         <button
                                             onClick={handleLogout}
-                                            className="flex items-center gap-2 w-full px-6 py-4 font-body text-lg font-semibold text-usb-ink text-left hover:bg-black/10 transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/60 cursor-pointer"
+                                            className="flex items-center gap-2 w-full px-6 py-4 font-body text-lg font-semibold text-usb-charcoal text-left hover:bg-usb-charcoal hover:text-white transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-usb-charcoal cursor-pointer"
                                         >
                                             <LogOut className="w-5 h-5 shrink-0" />
                                             <span>Log Out</span>
@@ -323,7 +325,7 @@ export default function NavBar() {
                                     <Link
                                         to="/login"
                                         onClick={closeMenu}
-                                        className="group block px-6 py-4 font-body text-lg text-usb-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/60"
+                                        className="group block px-6 py-4 font-heading text-2xl text-usb-charcoal outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-usb-charcoal"
                                     >
                                         {navLabel('Log In', isActive('/login'))}
                                     </Link>

@@ -1,6 +1,5 @@
-// The main USB site's signature hover affordance: a rule that wipes in from the left edge of
-// the text. It appears on every nav link, footer link, and card title over there, so reusing
-// it here is most of what makes the two sites read as one family.
+// A rule that wipes in from the left edge of a label on hover, and stays drawn when `active`.
+// It is the one hover affordance for text links: nav, footer, list titles.
 //
 // Requires `group` on an ancestor and `relative` on the element wrapping the text.
 const COLORS = {
@@ -14,7 +13,7 @@ export default function UnderlineSwipe({ color = 'ink', active = false }) {
     return (
         <span
             aria-hidden="true"
-            className={`absolute left-0 -bottom-1 block w-full h-0.5 origin-left transition-transform duration-300 ease-out ${COLORS[color]} ${active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
+            className={`absolute left-0 -bottom-1 block w-full h-[3px] origin-left transition-transform duration-200 ease-out ${COLORS[color]} ${active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
         />
     )
 }

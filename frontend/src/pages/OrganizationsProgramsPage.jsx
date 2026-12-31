@@ -1,24 +1,22 @@
-import { ExternalLinkIcon } from "lucide-react";
-import Card from '../components/ui/Card.jsx';
+import EditorialList from '../components/ui/EditorialList.jsx';
 import PageHeader, { PageShell } from '../components/ui/PageHeader.jsx';
-import UnderlineSwipe from '../components/ui/UnderlineSwipe.jsx';
 
 const organizations = [
     {
         title: "Office of Undergraduate Research (OUR)",
         link: "https://www.purdue.edu/undergrad-research/",
-        description: "OUR provides a lot of great information on their website. A few places to start include the 'Students' and 'Conferences' tabs. You can also Search Opportunities to find research opportunities available in the various colleges.",
+        description: "OUR has a lot of great information on its website. Good places to start are the 'Students' and 'Conferences' tabs. You can also use Search Opportunities to find research openings across the colleges. Projects don't have to be technical, though most have a technical side, and OUR's research roundtables are a good way to hear about current work.",
         searchLink: "https://www.purdue.edu/undergrad-research/students/search-opportunities.php"
     },
     {
         title: "CURE-Purdue",
         link: "https://www.purdue.edu/undergrad-research/faculty/cure/index.php",
-        description: "The CURE-Purdue Program aims to encourage the incorporation of research into new and existing courses through training and support in creating a course-based undergraduate research experience (CURE). CUREs offer more students opportunities to engage in research with a Purdue faculty/staff instructor for credit."
+        description: "The CURE-Purdue Program aims to encourage the incorporation of research into new and existing courses through training and support in creating a course-based undergraduate research experience (CURE). CUREs let you do research with a Purdue faculty or staff instructor for class credit, and they are open to more students than selective, apprenticeship-style programs such as SURF."
     },
     {
         title: "John Martinson Honors College (JMHC)",
         link: "https://honors.purdue.edu/current-students/Undergraduate-Research/index.php",
-        description: "Students in the JMHC have access to many different resources and opportunities related to research - students may apply for grants, receive regular announcements about new research opportunities, and join communities that cultivate experiential learning in different interdisciplinary themes.",
+        description: "Students in the JMHC have access to many different resources and opportunities related to research: students may apply for grants, receive regular announcements about new research opportunities, and join communities that cultivate experiential learning in different interdisciplinary themes.",
         fellowshipLink: "https://honors.purdue.edu/current-students/Undergraduate-Research/Undergraduate%20Research%20Fellowship.php"
     },
     {
@@ -29,9 +27,34 @@ const organizations = [
         surfLink: "https://engineering.purdue.edu/Engr/Research/EURO/students/about-SURF"
     },
     {
+        title: "First-Time Researcher (FTR) Fellowship",
+        link: "https://engineering.purdue.edu/Engr/Research/EURO/programs/ftr",
+        description: "For students with little or no research experience. You work about 10 hours a week in a Purdue research lab on a faculty-led project, receive a $500 stipend, take ENGR 296 and present at the Purdue Undergraduate Research Conference."
+    },
+    {
+        title: "Summer Undergraduate Research Fellowship (SURF)",
+        link: "https://engineering.purdue.edu/Engr/Research/EURO/students/about-SURF",
+        description: "A paid 10-week summer program in West Lafayette or Indianapolis. You work with faculty and graduate student mentors on science, engineering and technology projects, attend professional development sessions and present your work."
+    },
+    {
+        title: "The Data Mine",
+        link: "https://datamine.purdue.edu/",
+        description: "Semester-long, company-sponsored data science projects, a bit like mini internships, covering data modeling, visualization, machine learning and more. Past partners include Johnson & Johnson, Caterpillar, Costco, FedEx, John Deere and WWF."
+    },
+    {
+        title: "Vertically Integrated Projects (VIP)",
+        link: "https://engineering.purdue.edu/VIP",
+        description: "Interdisciplinary teams working on real-world research and design challenges, from robotics to music to racing. Many teams lean toward hardware and embedded systems."
+    },
+    {
+        title: "Engineering Projects in Community Service (EPICS)",
+        link: "https://engineering.purdue.edu/EPICS",
+        description: "Multidisciplinary teams design and build real projects for community partners, gaining experience in design, development, testing and project management."
+    },
+    {
         title: "Discovery Undergraduate Interdisciplinary Research Internship (DUIRI)",
         link: "https://www.purdue.edu/discoverypark/duri/about/index.php",
-        description: "The DUIRI program gives students the opportunity to get involved in research combining two or more disciplinary strengths in the innovative and entrepreneurial environment of Purdue's Discovery Park District."
+        description: "The DUIRI program gives students the opportunity to get involved in research combining two or more disciplinary strengths in the innovative and entrepreneurial environment of Purdue's Discovery Park District. For CS students, that can mean pairing computing with security, the environment, healthcare, music and more."
     },
     {
         title: "Summer Research Opportunities Program (SROP)",
@@ -42,47 +65,25 @@ const organizations = [
         title: "Summer Stay Scholars",
         link: "https://www.purdue.edu/summerstay/",
         description: "Through the Summer Stay Scholars program, students can combine coursework with a research or internship experience."
-    },
-    {
-        title: "ML@Purdue Projects",
-        link: "https://mlpurdue.com/projects/",
-        description: "Student-led machine learning research projects that you can apply to join, each run by a mentor who leads the team through a semester or more of hands-on work."
     }
 ];
 
 export default function OrganizationsProgramsPage() {
+    const items = organizations.map((org) => ({
+        title: org.title,
+        body: org.description,
+        href: org.link
+    }));
+
     return (
-        <PageShell width="max-w-4xl">
+        <PageShell width="max-w-6xl">
             <PageHeader
+                eyebrow={`Directory / ${String(organizations.length).padStart(2, '0')} programs`}
                 title="Research"
-                accent="Organizations & Programs"
+                accent="organizations & programs"
                 lead="Discover the various organizations and programs that support undergraduate research at Purdue University."
             />
-
-            <div className="space-y-6">
-                {organizations.map((org, index) => (
-                    <Card key={org.title} index={index} padding="p-6 sm:p-8">
-                        {/* A gold bar beside the title, sized to the title's own height, so the
-                            heading reads as more than a run of black text. */}
-                        <div className="flex items-stretch gap-3 mb-3">
-                            <span aria-hidden="true" className="w-1 shrink-0 rounded-full bg-usb-gold" />
-                            <a
-                                href={org.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group inline-flex items-start gap-2 text-usb-charcoal no-underline"
-                            >
-                                <span className="relative font-heading font-bold text-xl">
-                                    {org.title}
-                                    <UnderlineSwipe color="gold" />
-                                </span>
-                                <ExternalLinkIcon className="w-5 h-5 shrink-0 mt-1 text-usb-muted" />
-                            </a>
-                        </div>
-                        <p className="font-body text-usb-charcoal leading-relaxed">{org.description}</p>
-                    </Card>
-                ))}
-            </div>
+            <EditorialList items={items} />
         </PageShell>
     );
 }

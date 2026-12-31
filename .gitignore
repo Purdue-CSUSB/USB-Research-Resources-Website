@@ -6,3 +6,6 @@ node_modules
 dist
 .DS_Store
 .idea
+
+# Raw scrape dumps
+backend/scrape-output/

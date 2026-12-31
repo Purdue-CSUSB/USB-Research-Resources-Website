@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 // eslint-disable-next-line no-unused-vars
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useEffect } from 'react'
 import NavBar from "./components/NavBar.jsx"
 import Footer from "./components/Footer.jsx"
@@ -30,14 +30,16 @@ function ScrollToTop() {
     return null
 }
 
+// A short cross-fade between routes and nothing else - no travel, so a page never appears to
+// slide in from somewhere.
 function PageWrapper({ children }) {
     return (
         <motion.div
             className="flex-1 flex flex-col"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
         >
             {children}
         </motion.div>
@@ -48,31 +50,22 @@ function AppRoutes() {
     const location = useLocation()
 
     // The column layout is what keeps the footer at the bottom of the viewport on the short
-    // pages (login, 404) instead of floating halfway up. pt-20 clears the fixed navbar.
+    // pages (login, 404) instead of floating halfway up.
     return (
         <div className="min-h-screen flex flex-col">
             <ScrollToTop />
-            {/* The homepage's two-tone diagonal, used as a backdrop for every other page.
-
-                Fixed to the viewport rather than sized to the page. `to bottom right` takes
-                its angle from its box, so anchoring this to the routed content made the
-                diagonal shallower on a long page than a short one, and a fixed-height band
-                instead ran out partway down and left the rest of a long page bare. Pinning it
-                to the viewport solves both: the wedge is pixel-identical on every route, and
-                a page of any length scrolls over it without ever running past it.
-
-                Content sits above via z-10; the homepage's opaque charcoal hero covers it. */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none fixed inset-0"
-                style={{ background: 'linear-gradient(to bottom right, #FFCA44 50%, #F8F7F3 50%)' }}
-            />
+            {/* First tab stop on every page: lets keyboard users jump past the nav. */}
+            <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-usb-gold focus:text-usb-ink focus:px-4 focus:py-2 focus:font-semibold"
+            >
+                Skip to content
+            </a>
             <NavBar />
             {/* The flex chain from here down to PageWrapper lets a page opt into filling the
-                whole area between nav and footer - which is what the auth pages need to carry
-                a full-bleed charcoal background. Pages that don't opt in just stack from the
-                top as before. */}
-            <main className="relative z-10 flex-1 pt-20 flex flex-col">
+                whole area between nav and footer, which the split auth pages need. Pages that
+                don't opt in just stack from the top. The top padding clears the fixed nav. */}
+            <main id="main" className="flex-1 pt-[4.5rem] flex flex-col">
                 <div className="flex-1 flex flex-col">
                     <AnimatePresence mode="wait">
                         <Routes location={location} key={location.pathname}>
@@ -94,19 +87,20 @@ function AppRoutes() {
                     </AnimatePresence>
                 </div>
             </main>
-            <div className="relative z-10">
-                <Footer />
-            </div>
+            <Footer />
         </div>
     )
 }
 
 export default function App() {
     return (
-        <BrowserRouter>
-            <AuthProvider>
-                <AppRoutes />
-            </AuthProvider>
-        </BrowserRouter>
+        // reducedMotion="user" makes every framer-motion animation honour the OS setting.
+        <MotionConfig reducedMotion="user">
+            <BrowserRouter>
+                <AuthProvider>
+                    <AppRoutes />
+                </AuthProvider>
+            </BrowserRouter>
+        </MotionConfig>
     )
 }

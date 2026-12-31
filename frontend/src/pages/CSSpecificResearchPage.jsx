@@ -1,104 +1,87 @@
-import { Link } from "react-router-dom";
-import { ExternalLinkIcon, CodeIcon, UsersIcon, BookOpenIcon, CalendarIcon, LaptopIcon } from "lucide-react";
-import Card from '../components/ui/Card.jsx';
-import PageHeader, { PageShell } from '../components/ui/PageHeader.jsx';
-import UnderlineSwipe from '../components/ui/UnderlineSwipe.jsx';
+import { Link } from 'react-router-dom';
+import EditorialList from '../components/ui/EditorialList.jsx';
+import PageHeader, { PageShell, SectionHeading } from '../components/ui/PageHeader.jsx';
 
 const researchResources = [
     {
-        title: "USB Student Projects Board",
+        title: "Join or share a project",
         link: "/projects",
         // The only entry that points inside this app, so it routes rather than opening a tab.
         internal: true,
-        description: "A live, centralized database of approved student research projects, tech initiatives, and collaborative opportunities within the department.",
-        help: "If you want to apply to join research on campus.",
-        icon: <LaptopIcon className="w-5 h-5" />
+        description: "The USB project board: browse approved student research projects and tech initiatives in the department, or post your own to find teammates.",
+        help: "If you want to join a research project on campus, or need people for one you're running."
     },
     {
-        title: "Undergraduate Research Opportunities with CS Professor",
+        title: "Undergraduate research opportunities with CS professors",
         link: "https://www.cs.purdue.edu/corporate/employment/cs%20research.html",
-        description: "An updated list of research projects with CS professors who are seeking undergraduate researchers.",
-        help: "If you already have an interest in a specific research area or would like to work with a certain professor on a project.",
-        icon: <UsersIcon className="w-5 h-5" />
+        description: "An up-to-date list of research projects with CS professors who are looking for undergraduate researchers.",
+        help: "If you already have a research area in mind, or want to work with a specific professor."
     },
     {
-        title: "CS Departmental Research Areas",
+        title: "CS departmental research areas",
         link: "https://www.cs.purdue.edu/research/index.html",
-        description: "A summary of the 14 major research areas within the CS Department and the supporting faculty for each.",
-        help: "If you do not have a specific research area or professor in mind yet but want to explore all the options available in the Department.",
-        icon: <CodeIcon className="w-5 h-5" />
+        description: "A summary of the 14 major research areas in the CS department and the faculty in each.",
+        help: "If you don't have a research area or professor in mind yet and want to explore everything the department offers."
     },
     {
-        title: "Research Seminars",
+        title: "Research seminars",
         link: "https://www.cs.purdue.edu/research/seminars.html",
-        description: "An updated list of various CS-Related seminar series and colloquiums.",
-        help: "If you want to hear about the latest CS Department research directly from faculty.",
-        icon: <CalendarIcon className="w-5 h-5" />
-    },
-    {
-        title: "Computational Science Undergrad Research Brightspace Page",
-        link: "https://purdue.brightspace.com/d2l/login?sessionExpired=1&target=%2fd2l%2fle%2fcontent%2f910376%2fviewContent%2f13784501%2fView",
-        description: "A list of all the undergraduate research programs that offer CS-related projects.",
-        help: "If you want an overview of all the possible CS-related research opportunities across the university.",
-        icon: <BookOpenIcon className="w-5 h-5" />
+        description: "An up-to-date list of CS seminar series and colloquia.",
+        help: "If you want to hear about the latest CS research directly from faculty."
     }
 ];
 
-function ResourceTitle({ resource }) {
-    const label = (
-        <>
-            <span className="relative font-heading font-bold text-xl">
-                {resource.title}
-                <UnderlineSwipe color="gold" />
-            </span>
-            {!resource.internal && <ExternalLinkIcon className="w-5 h-5 shrink-0 text-usb-muted" />}
-        </>
-    )
-
-    // items-center so the external-link glyph rides with the last line of the title rather
-    // than being nudged down by a hand-tuned margin.
-    const className = "group inline-flex items-center gap-2 text-usb-charcoal no-underline"
-
-    return resource.internal ? (
-        <Link to={resource.link} className={className}>{label}</Link>
-    ) : (
-        <a href={resource.link} target="_blank" rel="noopener noreferrer" className={className}>{label}</a>
-    )
-}
+const programs = [
+    {
+        title: "The Data Mine",
+        href: "https://datamine.purdue.edu/",
+        body: "Company-sponsored data science projects that run for a semester: data modeling, visualization, machine learning and more, with presentations at the CoRec at the end."
+    },
+    {
+        title: "EPICS computer science teams",
+        href: "https://engineering.purdue.edu/EPICS/teams?tags=Computer+Science",
+        body: "Build real software for community partners: web and mobile apps, databases, data analysis and automation."
+    },
+    {
+        title: "Vertically Integrated Projects (VIP)",
+        href: "https://engineering.purdue.edu/VIP",
+        body: "Research and design teams, often hardware and embedded focused, in areas like robotics, music and racing."
+    },
+    {
+        title: "First-Time Researcher (FTR) Fellowship",
+        href: "https://engineering.purdue.edu/Engr/Research/EURO/programs/ftr",
+        body: "Join a research lab with little or no experience. CS work can be in AI/ML, systems, cybersecurity, data science, HCI and more, with a $500 stipend."
+    }
+];
 
 export default function CSSpecificResearchPage() {
+    const items = researchResources.map((resource) => ({
+        title: resource.title,
+        body: resource.description,
+        extra: `Useful if: ${resource.help.replace(/^If you /, 'you ').replace(/\.$/, '')}.`,
+        ...(resource.internal ? { to: resource.link } : { href: resource.link })
+    }));
+
     return (
-        <PageShell width="max-w-4xl">
+        <PageShell width="max-w-6xl">
             <PageHeader
-                title="CS-Specific"
-                accent="Research"
-                lead="Interested in doing undergraduate research related to your CS/DS/AI Degree but don't know where to start? Check out this list of helpful resources to learn more!"
+                eyebrow={`Computer science / ${String(researchResources.length).padStart(2, '0')} resources`}
+                title="CS-specific"
+                accent="research"
+                lead="Interested in undergraduate research related to your CS, DS or AI degree but don't know where to start? These resources are a good place to begin."
             />
+            <EditorialList items={items} />
 
-            <div className="space-y-6">
-                {researchResources.map((resource, index) => (
-                    <Card key={resource.title} index={index} padding="p-6 sm:p-8">
-                        {/* items-center so the title sits level with the icon tile instead of
-                            top-aligned against it, which read as misaligned. */}
-                        <div className="flex items-center gap-4 mb-5">
-                            <div className="w-11 h-11 shrink-0 bg-usb-gold rounded-lg flex items-center justify-center text-usb-charcoal">
-                                {resource.icon}
-                            </div>
-                            <ResourceTitle resource={resource} />
-                        </div>
-
-                        <div className="mb-4">
-                            <h4 className="font-heading font-bold text-xs uppercase tracking-wide text-usb-muted mb-1">Description</h4>
-                            <p className="font-body text-usb-charcoal leading-relaxed">{resource.description}</p>
-                        </div>
-
-                        <div>
-                            <h4 className="font-heading font-bold text-xs uppercase tracking-wide text-usb-muted mb-1">How it can help</h4>
-                            <p className="font-body text-usb-charcoal leading-relaxed">{resource.help}</p>
-                        </div>
-                    </Card>
-                ))}
-            </div>
+            <section className="mt-20">
+                <SectionHeading title="Programs CS students" accent="join" className="mb-0" />
+                <EditorialList items={programs} />
+                <p className="pt-6 font-body text-lg text-usb-charcoal/80">
+                    See every option on the{' '}
+                    <Link to="/organizations-and-programs" className="font-semibold text-usb-charcoal underline decoration-2 decoration-usb-gold underline-offset-4 hover:bg-usb-gold">
+                        Programs page
+                    </Link>.
+                </p>
+            </section>
         </PageShell>
     );
 }

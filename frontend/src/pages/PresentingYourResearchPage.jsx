@@ -1,9 +1,7 @@
-import { ExternalLinkIcon, BookOpenIcon } from "lucide-react";
 // eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
-import Card, { StaticCard } from '../components/ui/Card.jsx';
+import EditorialList from '../components/ui/EditorialList.jsx';
 import PageHeader, { PageShell, SectionHeading } from '../components/ui/PageHeader.jsx';
-import UnderlineSwipe from '../components/ui/UnderlineSwipe.jsx';
 import { fadeUp } from '../components/ui/motion.js';
 
 const conferences = [
@@ -53,102 +51,80 @@ const showcase = [
 ];
 
 const writingResources = [
-    "Journal of Purdue Undergraduate Research - Tips for Authors",
-    "Purdue Online Writing Lab (OWL)",
-    "Research and Citation Resources",
-    "Writing scientific abstracts presentation",
-    "Writing a research paper"
+    {
+        title: "JPUR tips for authors",
+        description: "The Journal of Purdue Undergraduate Research's advice on writing and proofreading your paper.",
+        link: "https://docs.lib.purdue.edu/jpur/tips_for_authors.html"
+    },
+    {
+        title: "Purdue Online Writing Lab (OWL)",
+        description: "Purdue's free writing guides, from grammar to full research papers.",
+        link: "https://owl.purdue.edu/owl/purdue_owl.html"
+    },
+    {
+        title: "Research and citation resources",
+        description: "How to conduct research, use sources and cite them in APA, MLA, Chicago and other styles.",
+        link: "https://owl.purdue.edu/owl/research_and_citation/resources.html"
+    },
+    {
+        title: "Writing scientific abstracts",
+        description: "An OWL presentation on what belongs in an abstract and how to write one.",
+        link: "https://owl.purdue.edu/owl/research_and_citation/using_research/writing_scientific_abstracts_presentation.html"
+    },
+    {
+        title: "Writing a research paper",
+        description: "A step-by-step OWL guide to planning and writing a research paper.",
+        link: "https://owl.purdue.edu/owl/general_writing/common_writing_assignments/research_papers/index.html"
+    }
 ];
 
-// Shared by the conferences and resources lists - same card, different copy.
-function LinkCard({ title, description, link, index }) {
-    return (
-        <Card index={index} padding="p-6 sm:p-8">
-            {/* A gold bar beside the title, sized to the title's own height - the same
-                treatment the Programs cards use, so the two pages read alike. */}
-            <div className="flex items-stretch gap-3 mb-3">
-                <span aria-hidden="true" className="w-1 shrink-0 rounded-full bg-usb-gold" />
-                <a
-                    href={link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-start gap-2 text-usb-charcoal no-underline"
-                >
-                    <span className="relative font-heading font-bold text-xl">
-                        {title}
-                        <UnderlineSwipe color="gold" />
-                    </span>
-                    <ExternalLinkIcon className="w-5 h-5 shrink-0 mt-1 text-usb-muted" />
-                </a>
-            </div>
-            <p className="font-body text-usb-charcoal leading-relaxed">{description}</p>
-        </Card>
-    );
-}
-
 export default function PresentingYourResearchPage() {
+    const conferenceItems = conferences.map((c) => ({ title: c.name, body: c.description, href: c.link }));
+    const resourceItems = resources.map((r) => ({ title: r.title, body: r.description, href: r.link }));
+    const writingItems = writingResources.map((r) => ({ title: r.title, body: r.description, href: r.link }));
+
     return (
-        <PageShell width="max-w-4xl">
+        <PageShell width="max-w-6xl">
             <PageHeader
-                title="Presenting Your"
-                accent="Research"
+                eyebrow="Share your work"
+                title="Presenting your"
+                accent="research"
                 lead="Share your research with the world! Discover opportunities to present your work and gain valuable feedback from peers and professionals."
             />
 
-            <section className="mb-14">
-                <SectionHeading title="Undergraduate Research" accent="Conferences" />
-                <div className="space-y-6">
-                    {conferences.map((conference, index) => (
-                        <LinkCard key={conference.name} index={index} {...conference} title={conference.name} />
-                    ))}
-                </div>
+            <section className="mb-20">
+                <SectionHeading number="01" title="Undergraduate research" accent="conferences" />
+                <EditorialList items={conferenceItems} />
             </section>
 
-            <section className="mb-14">
-                <SectionHeading title="Research" accent="Showcase" />
-                <div className="grid md:grid-cols-2 gap-8">
+            <section className="mb-20">
+                <SectionHeading number="02" title="Research" accent="showcase" className="mb-8" />
+                <div className="grid md:grid-cols-2 gap-x-10 gap-y-10">
                     {showcase.map((img, index) => (
-                        <Card key={img.src} index={index}>
+                        <motion.figure key={img.src} {...fadeUp(index)} className="m-0">
                             <img
                                 src={img.src}
                                 alt={img.alt}
-                                className={`w-full ${img.imageClass} rounded-xl mb-4`}
+                                className={`w-full ${img.imageClass} rounded-sm border border-usb-border bg-white`}
                             />
-                            <p className="font-body text-sm text-usb-muted text-center">{img.text}</p>
-                        </Card>
+                            <figcaption className="mt-3 font-mono text-xs leading-relaxed text-usb-muted">{img.text}</figcaption>
+                        </motion.figure>
                     ))}
                 </div>
             </section>
 
-            <section className="mb-14">
-                <SectionHeading title="More" accent="Resources" />
-                <div className="space-y-6">
-                    {resources.map((resource, index) => (
-                        <LinkCard key={resource.title} index={index} {...resource} />
-                    ))}
-                </div>
+            <section className="mb-20">
+                <SectionHeading number="03" title="More" accent="resources" />
+                <EditorialList items={resourceItems} />
             </section>
 
             <section>
-                <SectionHeading title="Need Help with" accent="Research Writing?" />
-                <StaticCard padding="p-6 sm:p-8">
-                    <p className="font-body text-usb-charcoal leading-relaxed mb-6">
-                        Writing about your research can be challenging, but these resources are here to help you craft
-                        compelling research papers and abstracts.
-                    </p>
-                    <ul className="space-y-3 list-none p-0 m-0">
-                        {writingResources.map((resource, index) => (
-                            <motion.li
-                                key={resource}
-                                {...fadeUp(index)}
-                                className="flex items-center gap-3 p-3 bg-usb-zebra border border-usb-rule rounded-lg"
-                            >
-                                <BookOpenIcon className="w-5 h-5 shrink-0 text-usb-gold" />
-                                <span className="font-body text-usb-charcoal">{resource}</span>
-                            </motion.li>
-                        ))}
-                    </ul>
-                </StaticCard>
+                <SectionHeading number="04" title="Need help with" accent="research writing?" />
+                <p className="py-4 max-w-2xl font-body text-lg text-usb-charcoal/90 leading-relaxed">
+                    Writing about your research can be challenging. These resources will help you write strong
+                    research papers and abstracts.
+                </p>
+                <EditorialList items={writingItems} />
             </section>
         </PageShell>
     );

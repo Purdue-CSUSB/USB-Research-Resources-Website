@@ -2,14 +2,14 @@ import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, Mail, Beaker } from 'lucide-react';
-import { useAuth } from '../context/AuthContext.jsx';
+import { User, Mail } from 'lucide-react';
+import { useAuth } from '../context/useAuth.js';
 import { PROJECT_LIMIT } from '../config.js';
 import ResultModal from '../components/ResultModal.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
 import ProjectFormModal from '../components/ProjectFormModal.jsx';
 import PageHeader, { PageShell } from '../components/ui/PageHeader.jsx';
-import { StaticCard } from '../components/ui/Card.jsx';
+import Button from '../components/ui/Button.jsx';
 import { fadeUp } from '../components/ui/motion.js';
 import { CACHE_KEYS, isStale, mutateCache, readCache, revalidate, writeCache } from '../lib/apiCache.js';
 
@@ -134,89 +134,72 @@ const AccountPage = () => {
   }
 
   return (
-    // Full-bleed charcoal, matching the auth pages - this is the other signed-in-only screen,
-    // so the two read as one area of the site. `flex-1` fills down to the footer.
-    <PageShell width="max-w-4xl" className="flex-1 bg-usb-charcoal">
+    <PageShell width="max-w-5xl" className="flex-1">
       <PageHeader
-        onDark
+        eyebrow="Your account"
         title="My"
         accent="Account"
         lead="Manage your account details and the research projects you've posted."
       />
 
-      <motion.div {...fadeUp(0, 0.1)} className="mb-10">
-        <StaticCard padding="p-6 sm:p-8">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-11 h-11 shrink-0 bg-usb-gold rounded-lg flex items-center justify-center text-usb-charcoal">
-              <User className="w-5 h-5" />
-            </div>
-            <span className="font-heading font-bold text-xl text-usb-charcoal break-words">{user?.username}</span>
-          </div>
-          <div className="flex items-center gap-2 font-body text-usb-charcoal">
-            <Mail className="w-4 h-4 shrink-0 text-usb-gold" />
+      <motion.div {...fadeUp(3)} className="mb-14 grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-3 items-center">
+        <div className="w-14 h-14 shrink-0 bg-usb-gold border border-usb-ink rounded-sm flex items-center justify-center text-usb-ink">
+          <User className="w-6 h-6" aria-hidden="true" />
+        </div>
+        <div className="min-w-0">
+          <p className="font-heading font-semibold text-3xl text-usb-charcoal break-words">{user?.username}</p>
+          <p className="mt-1 flex items-center gap-2 font-mono text-sm text-usb-muted">
+            <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="break-words">{user?.email}</span>
-          </div>
-        </StaticCard>
+          </p>
+        </div>
       </motion.div>
 
-      <motion.div {...fadeUp(1, 0.1)}>
-        <div className="flex items-center justify-between gap-4 mb-4">
-          <h2 className="font-heading font-bold text-xl text-white flex items-center gap-2">
-            <Beaker className="w-5 h-5 text-usb-gold" />
-            Your Projects
+      <motion.div {...fadeUp(4)}>
+        <div className="flex items-end justify-between gap-4 pb-3 border-b-2 border-usb-charcoal">
+          <h2 className="font-heading font-semibold text-3xl text-usb-charcoal">
+            Your <span className="italic font-medium">projects</span>
           </h2>
-          <span className="font-body text-sm font-semibold text-usb-charcoal bg-usb-gold px-3 py-1 rounded-md">
+          <span className="font-mono text-sm font-medium bg-usb-gold text-usb-ink border border-usb-ink px-2.5 py-1 rounded-sm">
             {projects.length}/{PROJECT_LIMIT}
           </span>
         </div>
 
         {isLoading ? (
-          <div className="text-center font-body font-semibold text-white/70 py-12 animate-pulse">
-            Loading your projects...
+          <div role="status" className="eyebrow py-12 animate-pulse">
+            Loading your projects…
           </div>
         ) : projects.length === 0 ? (
-          <StaticCard className="text-center">
-            <p className="font-body text-usb-charcoal">
-              You haven't posted any projects yet.{' '}
-              <Link to="/projects" className="font-semibold text-usb-charcoal underline">
-                Post one from the Projects board.
-              </Link>
-            </p>
-          </StaticCard>
+          <p className="py-12 font-body text-lg text-usb-charcoal">
+            You haven't posted any projects yet.{' '}
+            <Link to="/projects" className="font-semibold underline decoration-2 decoration-usb-gold underline-offset-4 hover:bg-usb-gold">
+              Post one from the Projects board.
+            </Link>
+          </p>
         ) : (
-          // Zebra-striped rows with hairline dividers - the same table idiom the main site
-          // uses for its schedules, rather than a stack of individually-floating cards.
-          <div className="overflow-hidden rounded-2xl border border-usb-border bg-white shadow-md">
+          <div>
             {/* A deleted row collapses its own height as it fades, so the rows below slide up
                 rather than jumping into place. */}
             <AnimatePresence initial={false}>
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <motion.div
                 key={project._id}
                 layout
                 exit={{ opacity: 0, height: 0, paddingTop: 0, paddingBottom: 0 }}
                 transition={{ duration: 0.2, ease: "easeInOut" }}
-                className={`overflow-hidden flex items-center justify-between gap-4 p-5 ${
-                  index % 2 === 1 ? 'bg-usb-zebra' : 'bg-white'
-                } ${index > 0 ? 'border-t border-usb-rule' : ''}`}
+                className="overflow-hidden flex flex-wrap items-center justify-between gap-4 py-5 border-b border-usb-rule"
               >
                 <div className="min-w-0">
-                  <h3 className="font-heading font-bold text-lg text-usb-charcoal truncate">{project.title}</h3>
-                  <p className="font-body text-sm text-usb-muted">Accepting Until: {project.deadline}</p>
+                  <h3 className="font-heading font-semibold text-xl text-usb-charcoal truncate">{project.title}</h3>
+                  <p className="eyebrow mt-1">Accepting until {project.deadline}</p>
                 </div>
                 <div className="shrink-0 flex items-center gap-2">
-                  <button
-                    onClick={() => setEditingProject(project)}
-                    className="px-3 py-2 rounded-lg font-body text-sm font-semibold text-usb-charcoal border border-usb-border hover:bg-usb-charcoal hover:text-white transition-colors duration-200 cursor-pointer"
-                  >
+                  <Button variant="ghost" size="sm" onClick={() => setEditingProject(project)}>
                     Edit
-                  </button>
-                  <button
-                    onClick={() => setPendingDeleteId(project._id)}
-                    className="px-3 py-2 rounded-lg font-body text-sm font-semibold text-usb-charcoal border border-usb-border hover:bg-usb-charcoal hover:text-white transition-colors duration-200 cursor-pointer"
-                  >
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={() => setPendingDeleteId(project._id)}>
                     Delete
-                  </button>
+                  </Button>
                 </div>
               </motion.div>
             ))}
@@ -225,7 +208,7 @@ const AccountPage = () => {
         )}
 
         {projects.length >= PROJECT_LIMIT && (
-          <p className="mt-4 font-body text-sm text-white/70 text-center">
+          <p className="mt-5 font-mono text-xs uppercase tracking-wider text-usb-muted">
             You've reached the {PROJECT_LIMIT}-project limit. Delete one above to post another.
           </p>
         )}

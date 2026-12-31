@@ -20,3 +20,11 @@ export const GOOGLE_CALENDAR_ID =
   '04165af12aa6a32e489954a33c67ea5abde441448456f1e8cbfecb34306aae16@group.calendar.google.com';
 
 export const CALENDAR_TIMEZONE = 'America/Indiana/Indianapolis';
+
+// Student affairs contacts shown at the bottom of the FAQ. Names, roles, emails and photos
+// come from the public staff pages at cs.purdue.edu/people/staff.
+export const ADVISORS = [
+  { name: 'Amber Stanley', role: 'Director of Student Affairs', email: 'adstanle@purdue.edu', photo: '/staff/amber.jpg' },
+  { name: 'Preethi Vaidyanathan', role: 'Assistant Director of Student Affairs', email: 'vaidyanp@purdue.edu', photo: '/staff/preethi.jpg' },
+  { name: 'Jermaine Williams Jr.', role: 'Associate Director of Student Affairs, Indianapolis', email: 'mainejr@purdue.edu', photo: '/staff/jermaine.jpg' }
+];

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth.js';
 import AuthCard, { Banner } from '../components/ui/AuthCard.jsx';
 import Button from '../components/ui/Button.jsx';
 import Field from '../components/ui/Field.jsx';
@@ -81,9 +81,9 @@ export default function ForgotPasswordPage() {
           </Button>
         </form>
 
-        <p className="font-body text-sm text-usb-muted mt-6 text-center">
+        <p className="font-body text-sm text-usb-muted mt-8">
           Remembered it?{' '}
-          <Link to="/login" className="font-semibold text-usb-charcoal underline">
+          <Link to="/login" className="font-semibold text-usb-charcoal underline decoration-2 decoration-usb-gold underline-offset-4 hover:bg-usb-gold">
             Log in
           </Link>
         </p>
@@ -94,7 +94,7 @@ export default function ForgotPasswordPage() {
   return (
     <AuthCard
       title="Reset Password"
-      subtitle={<>Enter the code sent to <span className="font-semibold text-usb-charcoal">{email}</span> and a new password.</>}
+      subtitle={<>Enter the code sent to <span className="font-semibold text-usb-gold break-all">{email}</span> and a new password.</>}
     >
       <Banner tone="error">{error}</Banner>
       <Banner tone="success">{info}</Banner>
@@ -128,7 +128,7 @@ export default function ForgotPasswordPage() {
 
       <button
         onClick={handleResend}
-        className="font-body text-sm text-usb-muted hover:text-usb-charcoal mt-6 w-full text-center transition-colors cursor-pointer"
+        className="font-body text-sm text-usb-muted hover:text-usb-charcoal mt-8 underline underline-offset-4 transition-colors cursor-pointer"
       >
         Didn't get a code? Resend
       </button>

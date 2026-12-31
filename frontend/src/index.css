@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-/* Brand tokens lifted from the main USB site (purdueusb.com). Declared in an @theme block
-   rather than a tailwind.config.js because this is Tailwind v4: a JS config is no longer
-   auto-loaded, so tokens defined there emit no CSS at all. Everything here becomes a real
-   utility - bg-usb-gold, text-usb-charcoal, font-heading, and so on. */
+/* Design tokens. Tailwind v4 reads these from @theme (a tailwind.config.js is no longer
+   auto-loaded), and each one becomes a real utility: bg-usb-gold, text-usb-charcoal,
+   font-heading, font-mono, and so on.
+
+   The look is editorial: warm paper, charcoal ink, hairline rules, and gold used as a
+   highlighter rather than as a background. */
 @theme {
-  /* The brand gold. Nav bar, footer, primary buttons, table headers, section gradients. */
+  /* Brand gold. A highlight, a fill for the primary action, the active nav mark. Never body
+     text on a light surface - it fails contrast there. */
   --color-usb-gold: #FFCA44;
-  /* The real "black" of the design - body text, headings, and dark section backgrounds. */
-  --color-usb-charcoal: #333333;
-  /* Link text on gold surfaces. Black at 95% alpha, softer than pure #000. */
-  --color-usb-ink: #000000F2;
-  --color-usb-border: #9CA3AF;
-  --color-usb-rule: #E5E7EB;
-  --color-usb-zebra: #F9FAFB;
-  --color-usb-muted: #6B7280;
-  /* Page background. Warm off-white rather than #fff: cards are white, so a pure white page
-     left them with nothing to sit against and the whole thing read as one flat sheet. */
+  /* The ink. Body text, headings, and the dark bands. */
+  --color-usb-charcoal: #2B2B2B;
+  /* Text sitting on gold. */
+  --color-usb-ink: #111111;
+  /* Hairlines. Warm greys, so they sit on the paper instead of looking like a UI kit. */
+  --color-usb-border: #B8B3A5;
+  --color-usb-rule: #DDD8CB;
+  --color-usb-zebra: #F1EEE5;
+  --color-usb-muted: #5B5F66;
+  /* The page itself. Cards are white, so they have something to sit against. */
   --color-usb-surface: #F8F7F3;
 
-  --font-heading: "Montserrat", system-ui, Avenir, Helvetica, Arial, sans-serif;
-  --font-body: "Raleway", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* Fraunces for display, Inter for reading, Plex Mono for the small print: labels, numbers,
+     metadata. All three are self-hosted (see main.jsx) because the CSP allows only same-origin
+     fonts. */
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html,
@@ -30,14 +37,82 @@ body,
   padding: 0;
   width: 100%;
   min-height: 100%;
+}
+
+html {
   background-color: var(--color-usb-surface);
 }
 
+/* Paper grain: a tiny tiled SVG noise, inlined so it costs no request (the CSP allows data:
+   images). Sections with their own background sit on top of it. */
 body {
-  font-family: var(--font-body);
-  color: var(--color-usb-charcoal);
-  line-height: 1.5;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-usb-charcoal);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  ::selection {
+    background: var(--color-usb-gold);
+    color: var(--color-usb-ink);
+  }
+
+  /* One focus style for everything that doesn't bring its own. Components that set
+     outline-none and a ring keep theirs, since utilities are layered after base. */
+  :focus-visible {
+    outline: 2px solid var(--color-usb-charcoal);
+    outline-offset: 3px;
+  }
+}
+
+/* The small mono label that sits above headings and inside metadata rows. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-usb-muted);
+}
+
+/* A highlighter stroke behind a word. This is how gold shows up on a light page: as a mark
+   under the type, never as the type itself. Defined with @utility so hover/group variants
+   (group-hover:highlight) work. */
+@utility highlight {
+  background-image: linear-gradient(
+    transparent 60%,
+    var(--color-usb-gold) 60%,
+    var(--color-usb-gold) 90%,
+    transparent 90%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* People who ask their OS for less motion get none: no entrance fades, no transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
