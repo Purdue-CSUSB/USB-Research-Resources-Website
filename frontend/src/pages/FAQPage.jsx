@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { CalendarIcon, Plus } from "lucide-react";
+import { Mail, Plus } from "lucide-react";
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
-import Button from '../components/ui/Button.jsx';
 import PageHeader, { PageShell } from '../components/ui/PageHeader.jsx';
 import { fadeUp } from '../components/ui/motion.js';
-import { ADVISORS, FALLBACK_BOOKING_URL } from '../config.js';
+import { ADVISORS } from '../config.js';
 
 const accordionData = [
     {
@@ -83,8 +82,6 @@ function AccordionItem({ title, content, isOpen, onToggle, index, id, anchor }) 
     );
 }
 
-const bookable = ADVISORS.filter((advisor) => advisor.url);
-
 export default function FAQPage() {
     const { hash } = useLocation();
     const linked = accordionData.findIndex((item) => item.id && `#${item.id}` === hash);
@@ -133,32 +130,37 @@ export default function FAQPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, ease: 'easeOut' }}
-                className="mt-20 bg-usb-charcoal rounded-sm p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end"
+                className="mt-20 bg-usb-charcoal rounded-sm p-8 sm:p-12"
             >
-                <div className="lg:col-span-7">
-                    <p className="eyebrow !text-usb-gold mb-4">Still stuck?</p>
-                    <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-white">
-                        Need more help? <span className="italic font-medium">Book a conversation.</span>
-                    </h2>
-                    <p className="mt-4 font-body text-lg text-white/80 max-w-xl leading-relaxed">
-                        Still have questions this page didn't answer? Book time with an advisor.
-                    </p>
-                </div>
-                <div className="lg:col-span-5 flex flex-col gap-3 lg:items-end">
-                    {bookable.length > 0 ? (
-                        bookable.map((advisor) => (
-                            <Button key={advisor.name} href={advisor.url} target="_blank" rel="noopener noreferrer" arrow>
-                                <CalendarIcon className="w-5 h-5" aria-hidden="true" />
-                                Meet with {advisor.name}
-                            </Button>
-                        ))
-                    ) : (
-                        <Button href={FALLBACK_BOOKING_URL} target="_blank" rel="noopener noreferrer" size="lg" arrow>
-                            <CalendarIcon className="w-5 h-5" aria-hidden="true" />
-                            Book an appointment
-                        </Button>
-                    )}
-                </div>
+                <p className="eyebrow !text-usb-gold mb-4">Still stuck?</p>
+                <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-white">
+                    Need more help? <span className="italic font-medium">Come talk to us.</span>
+                </h2>
+                <p className="mt-4 font-body text-lg text-white/80 max-w-2xl leading-relaxed">
+                    Drop by the Lawson Computer Science Building to meet Amber, Preethi or the Computer
+                    Science Boiler Ambassadors. At Purdue in Indianapolis, reach out to Jermaine.
+                </p>
+                <ul className="list-none m-0 mt-10 p-0 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {ADVISORS.map((advisor) => (
+                        <li key={advisor.email} className="border-t border-white/25 pt-5">
+                            <img
+                                src={advisor.photo}
+                                alt={advisor.name}
+                                loading="lazy"
+                                className="w-28 h-28 object-cover rounded-sm border-2 border-usb-gold"
+                            />
+                            <h3 className="mt-4 font-heading font-semibold text-xl text-white">{advisor.name}</h3>
+                            <p className="mt-1 font-body text-sm text-white/75 leading-snug">{advisor.role}</p>
+                            <a
+                                href={`mailto:${advisor.email}`}
+                                className="mt-2 inline-flex items-center gap-2 min-h-11 font-body text-usb-gold underline underline-offset-4 break-all"
+                            >
+                                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                {advisor.email}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </motion.div>
         </PageShell>
     );

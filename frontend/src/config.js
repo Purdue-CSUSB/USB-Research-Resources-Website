@@ -21,14 +21,10 @@ export const GOOGLE_CALENDAR_ID =
 
 export const CALENDAR_TIMEZONE = 'America/Indiana/Indianapolis';
 
-// Advisors students can book through BoilerConnect. Paste each person's booking link into `url`;
-// a button appears on the FAQ page for every entry that has one.
-// TODO: BoilerConnect links for Jermaine, Amber and Preethi.
+// Student affairs contacts shown at the bottom of the FAQ. Names, roles, emails and photos
+// come from the public staff pages at cs.purdue.edu/people/staff.
 export const ADVISORS = [
-  { name: 'Jermaine', url: '' },
-  { name: 'Amber', url: '' },
-  { name: 'Preethi', url: '' }
+  { name: 'Amber Stanley', role: 'Director of Student Affairs', email: 'adstanle@purdue.edu', photo: '/staff/amber.jpg' },
+  { name: 'Preethi Vaidyanathan', role: 'Assistant Director of Student Affairs', email: 'vaidyanp@purdue.edu', photo: '/staff/preethi.jpg' },
+  { name: 'Jermaine Williams Jr.', role: 'Associate Director of Student Affairs, Indianapolis', email: 'mainejr@purdue.edu', photo: '/staff/jermaine.jpg' }
 ];
-
-// Shown until the links above are filled in, so there is always a way to book.
-export const FALLBACK_BOOKING_URL = 'https://calendly.com/csstudentaffairs';
